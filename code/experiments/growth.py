@@ -1,0 +1,35 @@
+"""How the distance to the r-th nearest training image grows with r (Section 5.1, a figure of the appendix).
+
+    python experiments/growth.py        -> growth.json: {model: {'d': d, 'rank': [r, ...], 'distance': [mean rho_(r), ...], 'fit': slope,
+                                                                 'terms': {pair of terms: rank correlation}}}
+
+1,000 of the training images that are kept, each without itself; noise seed 0.  If the number of training images within the distance rho
+grows like exp(d rho), the mean distance is a straight line over log r with the slope 1 / d.  'fit': d from the least-squares line over all
+ranks up to 1,000, for comparison with the value from the two nearest that the score uses.  'terms': rank correlations of the terms of the
+score over the in-distribution test images (evaluation, mean of the noise seeds 0, 1, 2; reads the scores of scripts/score.py).
+"""
+
+import argparse
+
+from common import *
+from scipy.stats import spearmanr
+
+p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+p.add_argument("--gpu", type=int, default=0)
+device, out = device_of(p.parse_args().gpu), {}
+for key in KEYS:
+    training = stored("bank", 0, key, "bank")
+    bank = Bank(training, device)
+    own, total = torch.arange(1000, device=device), 0  # the bank keeps the images in a random order
+    for i in own.split(50):
+        total = total + bank.among(i).sort(1)[0][:, :-1].double().sum(0)
+    mean = (total / len(own)).cpu().numpy()
+    rank = [int(r) for r in dict.fromkeys(np.round(np.logspace(0, np.log10(bank.N - 1), 40)))]
+    use = np.arange(1, 1001)
+    fit = 1 / np.polyfit(np.log(use), mean[use - 1], 1)[0]
+    scores = [np.load(f"{RUNS}/scores/evaluation/{key}_s{s}.npz") for s in range(3)]
+    pairs = (("far", "way"), ("far", "-p"), ("way", "-p"))
+    terms = {f"{a}, {b}": float(np.mean([spearmanr(z[f"{ID_SET[key]}|{a}"], z[f"{ID_SET[key]}|{b}"])[0] for z in scores])) for a, b in pairs}
+    out[key] = dict(d=bank.d, rank=rank, distance=[float(mean[r - 1]) for r in rank], fit=float(fit), terms=terms)
+    log(key, f"d {bank.d:.1f}, from the ranks 1 to 1,000: {fit:.1f}")
+save(out, "growth.json")
