@@ -1,0 +1,74 @@
+% sec4.tex -- 6 分布外検知の性能
+\section{分布外検知の性能}
+\label{sec:exp}
+\subsection{設定}
+\label{sec:setup}
+手法の形は, 学習画像と, 評価と同じデータセットから取り分けた別の画像(分布外の集合を含む)を見て決めた. 評価の画像は, 形を決めるのに使っていない. 評価の画像は各集合2000枚で, 自然画像の38組のほかに, 合成画像の8組と, 上下を反転した分布内の画像の5組も使う. 指標は AUROC と, 分布内の画像の95\%を残すときに分布外の画像が通過する割合(FPR95)であり, 分布内ごとに自然画像の集合で平均し, さらに5つで平均する. 値は乱数を変えた3回の平均, 95\%信頼区間は画像を復元抽出するブートストラップ(2000回)による. \method と CFS がもつ学習画像は, 同じ5万枚である. 10の先行手法は, 同じ5つのモデルに, 公開された設定で当てはめた(付録\ref{app:baselines}).
+
+\begin{table*}[t]
+\caption{\textbf{先行手法との比較.} AUROC と FPR95 (\%). 時間は, 前処理を済ませた画像1枚の判定にかかるミリ秒の, 5つのモデルでの平均(RTX 2080 Ti. 上の段は半精度, 下の段の8つの手法は単精度). 1枚に10回以上ネットワークを評価する8つの手法は, 各集合500枚で比べた. 太字は段ごとの最良.}
+\label{tab:main}
+\centering\footnotesize\setlength{\tabcolsep}{5.5pt}
+\begin{tabular}{@{}lccccc@{\hskip 14pt}cccr@{}}\toprule
+ & \multicolumn{5}{c}{分布内データセットごとの AUROC} & \multicolumn{3}{c}{5つの平均} & \\\cmidrule(r{10pt}){2-6}\cmidrule(){7-9}
+手法 & CIFAR-10 & SVHN & CelebA & ImageNet-64 & FashionMNIST & AUROC & FPR95 & 上下反転 & 時間\\\midrule
+\inputrows{tab_main}\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{先行手法との比較}
+\label{sec:main}
+\method の平均 AUROC は97.59\%(95\%信頼区間97.51--97.66), FPR95 は11.0\%である(表\ref{tab:main}). 同じ学習画像を使い, 同じく1回の順伝播で判定する CFS-kNN は87.7\%と37.5\%であり, AUROC の差は9.9ポイント(9.7--10.0)である. 51組のうち, CFS-kNN より高いのは42組, 低いのは0組である(付録の表\ref{tab:pairs}). 1枚に10回以上ネットワークを評価する8つの手法の最良は, 85.0\%である. 先行手法には, どれも大きく崩れる分布内データセットがあるが, \method は, 最も低い ImageNet-64 でも91.5\%である. 判定は1枚平均0.37ミリ秒で, 同じように最適化した CFS の0.51ミリ秒の73\%である. 順伝播は1回で済み, 学習画像との比較も, 信号のある軸だけで行うからである(モデルごとの時間は付録の表\ref{tab:time}).
+
+分布外の集合は, 別の画像ではあるが, 手法の形を決めるときにも使った. 一度も使っていない集合との20組では, 平均 AUROC は91.8\%(91.3--92.2)で, CFS-kNN は86.5\%である(付録の表\ref{tab:af}).
+
+\subsection{3つの枚数の役割}
+\label{sec:terms}
+\begin{table}[t]
+\caption{\textbf{3つの枚数を, 1つずつ使ったとき.} 平均 AUROC と FPR95 (\%). ほかの生成モデルは, 表\ref{tab:other}の13個の平均.}
+\label{tab:terms}
+\centering\fontsize{7.4}{9.4}\selectfont\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}lcccc@{}}\toprule
+ & \multicolumn{2}{c}{5つの拡散モデル} & \multicolumn{2}{c}{ほかの生成モデル}\\\cmidrule(lr){2-3}\cmidrule(l){4-5}
+数えるもの & AUROC & FPR95 & AUROC & FPR95\\\midrule
+\inputrows{tab_terms}\bottomrule
+\end{tabular}
+\end{table}
+3つの枚数を1つずつ, また2つずつ使った(表\ref{tab:terms}). どの枚数が最もよいかは, モデルによって違う. 1つだけのとき, 5つの拡散モデルでは近さが97.2\%で最も高く, ほかの生成モデルでは壊れ具合が89.0\%で最も高い. 3つを足すと97.6\%と89.1\%で, どちらでも, 最もよい組み合わせに並ぶ. 重みを1から2倍や半分に変えても, 平均 AUROC の変化は0.2ポイント以下である(付録の表\ref{tab:choice}).
+
+壊れ具合だけでも, 5つの拡散モデルで95.7\%になり, 表\ref{tab:main}のどの先行手法よりも高い. この項に要るのは2つの共分散行列だけで, 学習画像は1枚ももたなくてよい.
+
+近さの物差しも効いている. 標準偏差や共分散のような, 学習データの広がりから決まる物差しでは, 近さだけの AUROC は最もよくても92.3\%で, 振れ幅の97.2\%に及ばない(付録の表\ref{tab:rulers}). 判定する画像も壊して振れ幅を測ると97.5\%で, 1回の順伝播で済ませても変わらない.
+
+\begin{figure*}[t]\centering
+\makebox[\textwidth]{\figinput{fig_law2}}
+\caption{\textbf{ほかの生成モデルでも, 見慣れない画像は橋の途中にいる.} 見方は図\ref{fig:law}と同じ. ADM は $256\times256$ の画素, EDM2-XS は $512\times512$ の画像の潜在変数, DiT は $256\times256$ の画像の潜在変数を扱う拡散モデルである.}
+\label{fig:law2}
+\end{figure*}
+\subsection{高い解像度と, ほかの生成モデル}
+\label{sec:other}
+\begin{table}[t]
+\caption{\textbf{高い解像度と, ほかの生成モデル.} 平均 AUROC (\%). 近い分布外は SSB-hard と NINCO, 遠い分布外は iNaturalist, Textures, OpenImage-O である. $^{\dagger}$は NINCO と遠い分布外の平均, $^{\ddagger}$は尤度の下界の値. FPR95 は付録の表\ref{tab:otherfull}.}
+\label{tab:other}
+\centering\fontsize{6.9}{8.9}\selectfont\setlength{\tabcolsep}{1.6pt}
+\begin{tabular}{@{}llcccc@{}}\toprule
+モデル, 分布内 & 分布外 & CFS & \two{CFS-}{kNN} & \two{位置}{だけ} & \two{Unstable}{Bridge}\\\midrule
+\inputrows{tab_other1}\bottomrule
+\end{tabular}
+\end{table}
+式も定数も変えずに, ほかの13個の生成モデルに当てはめた(表\ref{tab:other}. 設定は付録\ref{app:gen}). 高い解像度の拡散モデル, Transformer, フローマッチング, VAE である. 平均 AUROC は89.1\%で, モデルごとに CFS の2つの採点方法のよいほうを選んだ平均の80.7\%を上回る. 遠い分布外では, EDM2-XS で93.0\%, DiT-XL/2 で85.8\%であり, CFS のよいほうは73.4\%と69.8\%である. 見慣れない画像は, これらのモデルでも橋の途中にいる(図\ref{fig:law2}). 分布外との91組のうち90組で, $p$ は0と1の間にある. 直線の当てはまりはモデルによって違う(付録の表\ref{tab:lawother}).
+
+\subsection{見分けやすさは, 橋の上の位置で決まる}
+\label{sec:place}
+\begin{figure}[t]\centering
+\figinput{fig_place}
+\caption{\textbf{橋の上の位置 $p$ が, 見分けやすさを決める.} 点は, 分布外の集合. 横軸は, 集合の広がりから測った $p$. 縦軸は, (a) \method と (b) CFS-kNN (VAE を除く)の AUROC.}
+\label{fig:place}
+\end{figure}
+法則の $p$ は, 集合の広がりだけから, 検知器を使わずに測った数である. それでも, どの集合が見分けやすいかは, $p$ でおおよそ決まる(図\ref{fig:place}). $p$ と AUROC の順位相関は, 5つの拡散モデルの38組で0.84, ほかの生成モデルを加えた129組で0.88である. $p$ が0.4を超える集合の AUROC は, どれも92\%以上である. $p$ は, 壊した画像を使わない CFS-kNN の出来も言い当てる(38組で0.79).
+
+\subsection{保存の跡と, 混ざった学習画像}
+\label{sec:trace}
+\ref{sec:other-bridge}節で見たように, ImageNet-64 に対する Places365, CelebA, SSB-hard には, 保存の跡が残っている. 跡のない4集合に限ると, ImageNet-64 での平均 AUROC は90.0\%, CFS のよいほうは72.3\%であり, 表\ref{tab:main}の5つの平均は97.3\%, CFS-kNN は88.9\%になる. 分布内も分布外も学習画像も, すべて同じ JPEG で保存し直すと, 4集合の平均は75.0\%, CFS のよいほうは72.4\%である(付録の表\ref{tab:noise}). ノイズを規則の値の16倍に強めて細かい跡を隠すと, 保存し直した画像でも89.5\%になる.
+
+集めた学習画像に, 見慣れない画像が混ざっていることもある. \method がもつ学習画像に, 評価と同じ分布外の集合の別の画像を10\%混ぜると, 同じ種類の画像が近くにいるので, CFS-kNN は87.0\%から56.9\%に落ちる(付録の表\ref{tab:contam}). \method は97.5\%から92.5\%までしか下がらない.

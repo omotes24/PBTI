@@ -1,4 +1,4 @@
-"""A network that has seen every kind of image: DINOv2 ViT-B/14 in the place of the generative model (Section 7).  ImageNet as the
+"""A network that is no generative model: DINOv2 ViT-B/14 in its place (Section 7 and the appendix).  ImageNet as the
 in-distribution data set, the lists of splits/other_models/adm_imagenet.json, the 10,000 training images of j256_imagenet_train10.
 
     python experiments/dinov2.py        -> dinov2.json: {score: [mean AUROC, mean FPR95, {set: AUROC}]}, 'relative width' (measured)
@@ -18,7 +18,6 @@ net = torch.hub.load("facebookresearch/dinov2", "dinov2_vitb14").to(device).eval
 MEAN = torch.tensor([0.485, 0.456, 0.406], device=device)[None, :, None, None]
 STD = torch.tensor([0.229, 0.224, 0.225], device=device)[None, :, None, None]
 draw, order, maps = np.random.RandomState(0), None, []
-
 
 
 def look(module, inputs, out):

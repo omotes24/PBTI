@@ -150,11 +150,11 @@ With `--images 10000`, `cfs.py` keeps 10,000 training images in place of 50,000.
 | `train_images.py` | number of training images | `train_images.json` |
 | `contamination.py` | out-of-distribution images among the training images that are kept | `contamination.json` |
 | `kinds.py` | kind, source and storage as the noise grows | `kinds.json` |
-| `storage.py` | traces of JPEG and of small files; the training images saved as JPEG | `storage.json` |
-| `noise.py` | 16 times the noise of the rule | `noise_x16.json` |
+| `storage.py` | all images of ImageNet-64 saved as the same JPEG first; the training images saved so, for `law.py --jpeg`; large photographs | `storage.json` |
+| `noise.py` | 16 times the noise of the rule (images of other sources: `--seeds 0`) | `noise_x16.json` |
 | `processed.py` | CIFAR-10-C, CIFAR-10.1, STL-10 | `processed.json` |
-| `shared_benchmark.py` | one model for three in-distribution data sets | `shared_benchmark.json` |
-| `dinov2.py` | a network that has seen every kind of image | `dinov2.json` |
+| `shared_benchmark.py` | one model for three in-distribution data sets (`--model edmc10 --seeds 0`, `--model dpceleba`) | `shared_benchmark.json` |
+| `dinov2.py` | DINOv2 in the place of the generative model | `dinov2.json` |
 | `time_per_image.py` | milliseconds per image | `time_per_image.json` |
 | `../other_models/run.py`, `cfs.py`, `vae_bound.py` | other generative models | `other_models.json` |
 

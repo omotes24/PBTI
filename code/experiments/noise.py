@@ -1,4 +1,4 @@
-"""More noise than the rule gives (Section 6.5): the evaluation images, the images of other sources, and CFS with the same noise.
+"""More noise than the rule gives (Section 6.6): the evaluation images, the images of other sources, and CFS with the same noise.
 
     python experiments/noise.py --model in64 --times 16 --split evaluation          -> noise/evaluation_in64_x16.json
     python experiments/noise.py --model in64 --times 16 --split other_sources       -> noise/other_sources_in64_x16.json

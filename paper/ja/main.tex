@@ -1,0 +1,30 @@
+% Unstable Bridge: Out-of-Distribution Images Are Partly Broken Training Images
+% pLaTeX + pBibTeX + dvipdfmx (latexmk main.tex; latexmkrc を使う)
+\documentclass[MIRU,submit]{miru2025j}
+\input{preamble}
+\makeatletter
+\newcommand{\teaserblock}{\vspace{1mm}\noindent\begin{minipage}{\textwidth}\centering
+\figinput{fig_teaser}\par\vspace{0.5mm}
+\def\@captype{figure}\capwidth\textwidth\ecapwidth\textwidth\abovecaptionskip1mm\belowcaptionskip\z@
+\caption{\textbf{見慣れない画像は, 途中まで壊れた学習画像として見えている.} (a) CIFAR-10 で学習した拡散モデルでの例. 左端は学習画像, 右端は並びを壊した学習画像で, 途中の点は, 壊さずに入れた分布外の集合の位置 $p$ (画像は集合から1枚ずつ). 円と楕円は, 並びを壊すと最も広がる方向(横)と最も縮む方向(縦)の, 反応の広がりを表す. (b) \method のスコア. 判定する画像 $x$ (赤)と同じくらい珍しい学習画像の枚数を3通りに数え, 対数を足す. 図は模式図.}
+\label{fig:teaser}
+\end{minipage}\vspace{4mm}}
+\let\tra@maketitle\@maketitle
+\def\@maketitle{\tra@maketitle\teaserblock}
+\makeatother
+\begin{document}
+\title{\fontsize{26\Q}{34\h}\selectfont\textbf{Unstable Bridge: Out-of-Distribution Images\\Are Partly Broken Training Images}}
+\affiliate{keio}{慶應義塾大学}
+\author{表 紘太朗}{}{keio}[]
+\maketitle
+\input{sec1}
+\input{sec2}
+\input{sec3}
+\input{sec4}
+\input{sec5}
+\clearpage
+{\small\bibliographystyle{miru2025j-unsrt}\bibliography{refs}}
+\clearpage
+\onecolumn
+\input{supp}
+\end{document}

@@ -1,0 +1,89 @@
+{
+ "Unstable Bridge": [
+  88.8247,
+  45.599999999999994,
+  {
+   "ninco": 78.65480000000001,
+   "inaturalist": 93.5291,
+   "textures": 97.5457,
+   "openimage_o": 85.5692
+  }
+ ],
+ "far": [
+  86.5843625,
+  51.8,
+  {
+   "ninco": 76.7977,
+   "inaturalist": 92.4538,
+   "textures": 94.58285,
+   "openimage_o": 82.50309999999999
+  }
+ ],
+ "way": [
+  86.29625,
+  48.975,
+  {
+   "ninco": 75.84785000000001,
+   "inaturalist": 89.38199999999999,
+   "textures": 97.93119999999999,
+   "openimage_o": 82.02395
+  }
+ ],
+ "broken": [
+  85.6797,
+  57.849999999999994,
+  {
+   "ninco": 74.26885,
+   "inaturalist": 87.8491,
+   "textures": 95.0732,
+   "openimage_o": 85.52765
+  }
+ ],
+ "-p": [
+  85.679775,
+  57.849999999999994,
+  {
+   "ninco": 74.2691,
+   "inaturalist": 87.8493,
+   "textures": 95.0732,
+   "openimage_o": 85.5275
+  }
+ ],
+ "position": [
+  81.097175,
+  64.425,
+  {
+   "ninco": 73.81385,
+   "inaturalist": 73.60915,
+   "textures": 98.2016,
+   "openimage_o": 78.7641
+  }
+ ],
+ "width": [
+  49.792425,
+  79.075,
+  {
+   "ninco": 50.198699999999995,
+   "inaturalist": 81.4387,
+   "textures": 13.870199999999999,
+   "openimage_o": 53.6621
+  }
+ ],
+ "measured width": [
+  59.32894999999999,
+  69.65,
+  {
+   "ninco": 54.052299999999995,
+   "inaturalist": 85.42105,
+   "textures": 36.7295,
+   "openimage_o": 61.11295
+  }
+ ],
+ "relative width": {
+  "imagenet": 1.0,
+  "ninco": 0.9828320741653442,
+  "inaturalist": 0.7709614634513855,
+  "textures": 1.1161192655563354,
+  "openimage_o": 0.9408608078956604
+ }
+}

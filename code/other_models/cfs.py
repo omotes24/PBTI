@@ -1,7 +1,7 @@
 """CFS and CFS-kNN with another generative model (Section 6.4).
 
     python other_models/cfs.py --model adm_imagenet --seeds 0,1,2      -> $BRIDGE_ROOT/runs/other_models/<model>_cfs.json
-    python other_models/cfs.py --model adm_imagenet --times 16         the noise of BELR at 16 times its rule -> <model>_cfs_x16.json
+    python other_models/cfs.py --model adm_imagenet --times 16         the noise of Unstable Bridge at 16 times its rule -> <model>_cfs_x16.json
 
 U-Nets: the two blocks of the official rule (prior_detectors/cfs.py).  U-ViT: the three blocks of the official transfer; DiT: three
 blocks at the same relative depths; the descriptors are the mean and the standard deviation of every channel over the patch tokens.

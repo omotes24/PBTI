@@ -1,0 +1,1472 @@
+{
+ "0": {
+  "1": {
+   "cifar100_test": {
+    "Unstable Bridge": 86.209,
+    "far": 77.2461,
+    "way": 90.26755,
+    "broken": 88.2378,
+    "-p": 88.2378,
+    "position": 64.65805,
+    "width": 75.9724,
+    "relative width": 0.8609729622537408
+   },
+   "svhn_test": {
+    "Unstable Bridge": 99.586,
+    "far": 99.49719999999999,
+    "way": 96.36515,
+    "broken": 99.67505,
+    "-p": 99.6736,
+    "position": 99.434,
+    "width": 91.5547,
+    "relative width": 0.8004034849425233
+   },
+   "celeba_test": {
+    "Unstable Bridge": 93.94409999999999,
+    "far": 92.9399,
+    "way": 92.2889,
+    "broken": 87.3587,
+    "-p": 87.3579,
+    "position": 75.73205,
+    "width": 96.4923,
+    "relative width": 0.7645741149390801
+   },
+   "textures": {
+    "Unstable Bridge": 99.8934,
+    "far": 99.8865,
+    "way": 99.0391,
+    "broken": 99.84994999999999,
+    "-p": 99.8494,
+    "position": 99.022,
+    "width": 90.53330000000001,
+    "relative width": 0.7414474841198028
+   },
+   "tin_val": {
+    "Unstable Bridge": 97.5351,
+    "far": 97.5067,
+    "way": 90.59994999999999,
+    "broken": 97.47545,
+    "-p": 97.476,
+    "position": 90.6044,
+    "width": 96.82425,
+    "relative width": 0.7226350783166583
+   },
+   "lsun_fix": {
+    "Unstable Bridge": 99.27369999999999,
+    "far": 99.1117,
+    "way": 97.19595,
+    "broken": 98.8073,
+    "-p": 98.80640000000001,
+    "position": 93.40429999999999,
+    "width": 98.01299999999999,
+    "relative width": 0.6821832933369084
+   },
+   "imagenet_fix": {
+    "Unstable Bridge": 99.1118,
+    "far": 98.9865,
+    "way": 96.32345,
+    "broken": 98.27875,
+    "-p": 98.2783,
+    "position": 93.642,
+    "width": 97.1318,
+    "relative width": 0.713068067899372
+   },
+   "imagenet32_val": {
+    "Unstable Bridge": 97.0883,
+    "far": 97.6392,
+    "way": 90.75575,
+    "broken": 95.07475,
+    "-p": 95.0744,
+    "position": 90.5932,
+    "width": 96.817,
+    "relative width": 0.716459449849573
+   },
+   "places365_val": {
+    "Unstable Bridge": 98.1117,
+    "far": 98.1876,
+    "way": 94.4417,
+    "broken": 97.3433,
+    "-p": 97.3436,
+    "position": 91.7697,
+    "width": 96.8323,
+    "relative width": 0.7044646540725599
+   },
+   "jpeg75": {
+    "Unstable Bridge": 92.4802,
+    "far": 92.7014,
+    "way": 65.25605,
+    "broken": 95.58,
+    "-p": 95.5816,
+    "position": 96.64620000000001,
+    "width": 79.061,
+    "relative width": 0.8741857856109225
+   },
+   "stl10": {
+    "Unstable Bridge": 85.9756,
+    "far": 89.4346,
+    "way": 72.41855000000001,
+    "broken": 77.56015000000001,
+    "-p": 77.56150000000001,
+    "position": 84.5199,
+    "width": 84.7667,
+    "relative width": 0.8330325897838037
+   },
+   "cifar10.1": {
+    "Unstable Bridge": 60.85755,
+    "far": 58.49225,
+    "way": 60.22642499999999,
+    "broken": 62.038625,
+    "-p": 62.037600000000005,
+    "position": 53.7758,
+    "width": 58.090774999999994,
+    "relative width": 0.9624849431139131
+   }
+  },
+  "4": {
+   "cifar100_test": {
+    "Unstable Bridge": 90.4306,
+    "far": 85.9725,
+    "way": 90.43265000000001,
+    "broken": 90.35185,
+    "-p": 90.35119999999999,
+    "position": 75.12695000000001,
+    "width": 79.3575,
+    "relative width": 0.8545372279319898
+   },
+   "svhn_test": {
+    "Unstable Bridge": 98.8865,
+    "far": 98.9218,
+    "way": 93.83755000000001,
+    "broken": 98.95835,
+    "-p": 98.95739999999999,
+    "position": 99.0795,
+    "width": 84.68235,
+    "relative width": 0.8355536851369758
+   },
+   "celeba_test": {
+    "Unstable Bridge": 92.4965,
+    "far": 92.0816,
+    "way": 92.7876,
+    "broken": 86.2051,
+    "-p": 86.2031,
+    "position": 67.7419,
+    "width": 95.08290000000001,
+    "relative width": 0.786044986939227
+   },
+   "textures": {
+    "Unstable Bridge": 99.8386,
+    "far": 99.8371,
+    "way": 98.941,
+    "broken": 99.7736,
+    "-p": 99.7724,
+    "position": 98.9387,
+    "width": 86.6964,
+    "relative width": 0.7777752951177966
+   },
+   "tin_val": {
+    "Unstable Bridge": 95.511,
+    "far": 95.1113,
+    "way": 91.87134999999999,
+    "broken": 94.97785,
+    "-p": 94.9756,
+    "position": 90.55185,
+    "width": 91.3366,
+    "relative width": 0.791549218373514
+   },
+   "lsun_fix": {
+    "Unstable Bridge": 98.95920000000001,
+    "far": 98.6828,
+    "way": 97.1301,
+    "broken": 98.6797,
+    "-p": 98.6771,
+    "position": 92.67745,
+    "width": 97.0407,
+    "relative width": 0.7136026054193535
+   },
+   "imagenet_fix": {
+    "Unstable Bridge": 98.5348,
+    "far": 98.2801,
+    "way": 96.35669999999999,
+    "broken": 97.67445000000001,
+    "-p": 97.6727,
+    "position": 91.69995,
+    "width": 95.2819,
+    "relative width": 0.7500633148236966
+   },
+   "imagenet32_val": {
+    "Unstable Bridge": 95.8831,
+    "far": 96.48989999999999,
+    "way": 91.0115,
+    "broken": 94.25789999999999,
+    "-p": 94.2565,
+    "position": 87.64855,
+    "width": 94.767,
+    "relative width": 0.7577197080399687
+   },
+   "places365_val": {
+    "Unstable Bridge": 97.32610000000001,
+    "far": 97.092,
+    "way": 94.5785,
+    "broken": 97.05985,
+    "-p": 97.05850000000001,
+    "position": 89.71945,
+    "width": 94.99549999999999,
+    "relative width": 0.73959895952396
+   },
+   "jpeg75": {
+    "Unstable Bridge": 74.11670000000001,
+    "far": 73.45475,
+    "way": 61.985800000000005,
+    "broken": 79.68325,
+    "-p": 79.6827,
+    "position": 85.14595,
+    "width": 61.3851,
+    "relative width": 0.9531603959974198
+   },
+   "stl10": {
+    "Unstable Bridge": 79.7597,
+    "far": 82.0347,
+    "way": 73.33945,
+    "broken": 75.06585,
+    "-p": 75.0659,
+    "position": 75.1306,
+    "width": 78.50970000000001,
+    "relative width": 0.8661524031103801
+   },
+   "cifar10.1": {
+    "Unstable Bridge": 61.25469999999999,
+    "far": 60.061925,
+    "way": 59.60085000000001,
+    "broken": 62.061350000000004,
+    "-p": 62.06159999999999,
+    "position": 55.159925,
+    "width": 58.85355,
+    "relative width": 0.9594194691724373
+   }
+  },
+  "16": {
+   "cifar100_test": {
+    "Unstable Bridge": 90.5007,
+    "far": 88.9347,
+    "way": 88.78505,
+    "broken": 89.44800000000001,
+    "-p": 89.44839999999999,
+    "position": 79.5009,
+    "width": 81.5057,
+    "relative width": 0.8521096860508911
+   },
+   "svhn_test": {
+    "Unstable Bridge": 97.6883,
+    "far": 98.69250000000001,
+    "way": 87.70625,
+    "broken": 97.78415,
+    "-p": 97.7815,
+    "position": 97.95190000000001,
+    "width": 87.46310000000001,
+    "relative width": 0.8262268540583912
+   },
+   "celeba_test": {
+    "Unstable Bridge": 86.7829,
+    "far": 85.80735,
+    "way": 88.16295,
+    "broken": 81.38395,
+    "-p": 81.3848,
+    "position": 65.52935,
+    "width": 87.6699,
+    "relative width": 0.8384647425136316
+   },
+   "textures": {
+    "Unstable Bridge": 99.5621,
+    "far": 99.5634,
+    "way": 97.83500000000001,
+    "broken": 99.46645,
+    "-p": 99.4636,
+    "position": 98.2355,
+    "width": 80.8238,
+    "relative width": 0.8295307229983607
+   },
+   "tin_val": {
+    "Unstable Bridge": 93.0508,
+    "far": 92.08279999999999,
+    "way": 90.73975,
+    "broken": 92.50165,
+    "-p": 92.5024,
+    "position": 82.3556,
+    "width": 86.9224,
+    "relative width": 0.8168894106746866
+   },
+   "lsun_fix": {
+    "Unstable Bridge": 97.0207,
+    "far": 95.4952,
+    "way": 94.9626,
+    "broken": 97.22619999999999,
+    "-p": 97.22619999999999,
+    "position": 87.8038,
+    "width": 91.3044,
+    "relative width": 0.771445739952346
+   },
+   "imagenet_fix": {
+    "Unstable Bridge": 96.0836,
+    "far": 94.6831,
+    "way": 94.07675,
+    "broken": 95.5697,
+    "-p": 95.57045,
+    "position": 87.6035,
+    "width": 86.5189,
+    "relative width": 0.8160341735350757
+   },
+   "imagenet32_val": {
+    "Unstable Bridge": 93.07130000000001,
+    "far": 92.4127,
+    "way": 90.4055,
+    "broken": 92.0609,
+    "-p": 92.0611,
+    "position": 84.8595,
+    "width": 86.21600000000001,
+    "relative width": 0.8234587008586007
+   },
+   "places365_val": {
+    "Unstable Bridge": 95.06750000000001,
+    "far": 93.22375000000001,
+    "way": 93.1162,
+    "broken": 95.53425,
+    "-p": 95.53399999999999,
+    "position": 85.5119,
+    "width": 88.5964,
+    "relative width": 0.8018375276717259
+   },
+   "jpeg75": {
+    "Unstable Bridge": 54.4109,
+    "far": 54.823449999999994,
+    "way": 51.4875,
+    "broken": 54.6771,
+    "-p": 54.677600000000005,
+    "position": 58.04945,
+    "width": 51.2398,
+    "relative width": 0.9952056074592328
+   },
+   "stl10": {
+    "Unstable Bridge": 70.5506,
+    "far": 69.1608,
+    "way": 69.3699,
+    "broken": 70.3946,
+    "-p": 70.3946,
+    "position": 69.44065,
+    "width": 62.53995,
+    "relative width": 0.9374334338161677
+   },
+   "cifar10.1": {
+    "Unstable Bridge": 61.655499999999996,
+    "far": 60.95665,
+    "way": 59.27719999999999,
+    "broken": 62.521550000000005,
+    "-p": 62.52140000000001,
+    "position": 58.292175,
+    "width": 59.213625,
+    "relative width": 0.960655937238612
+   }
+  },
+  "64": {
+   "cifar100_test": {
+    "Unstable Bridge": 83.6981,
+    "far": 81.6486,
+    "way": 80.99415,
+    "broken": 83.0587,
+    "-p": 83.05900000000001,
+    "position": 73.47875,
+    "width": 71.9757,
+    "relative width": 0.8925696942440002
+   },
+   "svhn_test": {
+    "Unstable Bridge": 91.9803,
+    "far": 94.4222,
+    "way": 73.7908,
+    "broken": 93.5269,
+    "-p": 93.52470000000001,
+    "position": 83.1677,
+    "width": 85.1572,
+    "relative width": 0.8244980287091618
+   },
+   "celeba_test": {
+    "Unstable Bridge": 81.4918,
+    "far": 79.85719999999999,
+    "way": 82.6513,
+    "broken": 76.12395,
+    "-p": 76.1229,
+    "position": 63.584399999999995,
+    "width": 76.21405,
+    "relative width": 0.8799167145285707
+   },
+   "textures": {
+    "Unstable Bridge": 98.0497,
+    "far": 98.2214,
+    "way": 91.4696,
+    "broken": 98.15805,
+    "-p": 98.1626,
+    "position": 92.711,
+    "width": 80.9913,
+    "relative width": 0.8283493617368493
+   },
+   "tin_val": {
+    "Unstable Bridge": 87.7773,
+    "far": 86.0775,
+    "way": 84.22070000000001,
+    "broken": 87.7214,
+    "-p": 87.7218,
+    "position": 74.79185000000001,
+    "width": 77.64105,
+    "relative width": 0.859360933103424
+   },
+   "lsun_fix": {
+    "Unstable Bridge": 90.13719999999999,
+    "far": 86.58930000000001,
+    "way": 87.50445,
+    "broken": 91.3981,
+    "-p": 91.39585,
+    "position": 74.3501,
+    "width": 80.827,
+    "relative width": 0.8365489405385952
+   },
+   "imagenet_fix": {
+    "Unstable Bridge": 89.45530000000001,
+    "far": 86.8714,
+    "way": 85.90975,
+    "broken": 89.9961,
+    "-p": 89.9948,
+    "position": 79.27159999999999,
+    "width": 75.5483,
+    "relative width": 0.8768775246456141
+   },
+   "imagenet32_val": {
+    "Unstable Bridge": 86.7148,
+    "far": 84.97955,
+    "way": 83.0457,
+    "broken": 86.05414999999999,
+    "-p": 86.0525,
+    "position": 71.5008,
+    "width": 77.05969999999999,
+    "relative width": 0.8635772782307389
+   },
+   "places365_val": {
+    "Unstable Bridge": 88.28150000000001,
+    "far": 85.08045,
+    "way": 85.4784,
+    "broken": 89.73685,
+    "-p": 89.738,
+    "position": 74.1982,
+    "width": 78.61869999999999,
+    "relative width": 0.850824153756124
+   },
+   "jpeg75": {
+    "Unstable Bridge": 51.0364,
+    "far": 50.885400000000004,
+    "way": 50.95185,
+    "broken": 51.169200000000004,
+    "-p": 51.16929999999999,
+    "position": 49.5639,
+    "width": 51.34885,
+    "relative width": 0.992829524235472
+   },
+   "stl10": {
+    "Unstable Bridge": 66.68039999999999,
+    "far": 65.2127,
+    "way": 64.84805,
+    "broken": 66.1003,
+    "-p": 66.0988,
+    "position": 67.55085,
+    "width": 56.62745,
+    "relative width": 0.9708526304561483
+   },
+   "cifar10.1": {
+    "Unstable Bridge": 59.534699999999994,
+    "far": 59.075900000000004,
+    "way": 57.2701,
+    "broken": 60.1882,
+    "-p": 60.18675,
+    "position": 58.0391,
+    "width": 56.456225,
+    "relative width": 0.9688308865995133
+   }
+  }
+ },
+ "1": {
+  "1": {
+   "cifar100_test": {
+    "Unstable Bridge": 86.3758,
+    "far": 77.33565,
+    "way": 90.41574999999999,
+    "broken": 88.46145,
+    "-p": 88.4624,
+    "position": 64.51895,
+    "width": 76.12685,
+    "relative width": 0.8658229841296601
+   },
+   "svhn_test": {
+    "Unstable Bridge": 99.5997,
+    "far": 99.52590000000001,
+    "way": 96.47615,
+    "broken": 99.67455,
+    "-p": 99.6733,
+    "position": 99.373,
+    "width": 93.31195,
+    "relative width": 0.7887799835580382
+   },
+   "celeba_test": {
+    "Unstable Bridge": 94.4897,
+    "far": 93.3887,
+    "way": 93.0311,
+    "broken": 88.34695,
+    "-p": 88.348,
+    "position": 75.95115,
+    "width": 96.84465,
+    "relative width": 0.7638352005094292
+   },
+   "textures": {
+    "Unstable Bridge": 99.8817,
+    "far": 99.87700000000001,
+    "way": 99.0537,
+    "broken": 99.83784999999999,
+    "-p": 99.8363,
+    "position": 98.9681,
+    "width": 90.23440000000001,
+    "relative width": 0.7492090882732129
+   },
+   "tin_val": {
+    "Unstable Bridge": 97.5488,
+    "far": 97.4613,
+    "way": 90.78895,
+    "broken": 97.61545000000001,
+    "-p": 97.6178,
+    "position": 90.3937,
+    "width": 97.0046,
+    "relative width": 0.7215072899242201
+   },
+   "lsun_fix": {
+    "Unstable Bridge": 99.2395,
+    "far": 99.03960000000001,
+    "way": 97.21225,
+    "broken": 98.8255,
+    "-p": 98.8223,
+    "position": 93.2311,
+    "width": 97.9342,
+    "relative width": 0.6918046953819889
+   },
+   "imagenet_fix": {
+    "Unstable Bridge": 99.0568,
+    "far": 98.9066,
+    "way": 96.38035,
+    "broken": 98.2567,
+    "-p": 98.2561,
+    "position": 93.42925,
+    "width": 97.05319999999999,
+    "relative width": 0.7211578284327349
+   },
+   "imagenet32_val": {
+    "Unstable Bridge": 97.073,
+    "far": 97.5993,
+    "way": 90.81075,
+    "broken": 95.1269,
+    "-p": 95.12819999999999,
+    "position": 90.34219999999999,
+    "width": 96.7436,
+    "relative width": 0.7212558394244767
+   },
+   "places365_val": {
+    "Unstable Bridge": 98.0986,
+    "far": 98.1053,
+    "way": 94.61795,
+    "broken": 97.33365,
+    "-p": 97.3314,
+    "position": 91.42360000000001,
+    "width": 96.7257,
+    "relative width": 0.7105350281641014
+   },
+   "jpeg75": {
+    "Unstable Bridge": 92.0867,
+    "far": 92.1732,
+    "way": 65.91205,
+    "broken": 95.20925,
+    "-p": 95.2119,
+    "position": 95.71285,
+    "width": 80.03235,
+    "relative width": 0.8728876552473566
+   },
+   "stl10": {
+    "Unstable Bridge": 86.0467,
+    "far": 89.36070000000001,
+    "way": 72.74045,
+    "broken": 77.8111,
+    "-p": 77.8125,
+    "position": 84.482,
+    "width": 84.39750000000001,
+    "relative width": 0.8388620489883628
+   },
+   "cifar10.1": {
+    "Unstable Bridge": 61.048100000000005,
+    "far": 58.461,
+    "way": 60.60830000000001,
+    "broken": 62.2829,
+    "-p": 62.2834,
+    "position": 53.341875,
+    "width": 58.271375000000006,
+    "relative width": 0.9634589803318375
+   }
+  },
+  "4": {
+   "cifar100_test": {
+    "Unstable Bridge": 90.4493,
+    "far": 86.0793,
+    "way": 90.6055,
+    "broken": 90.2513,
+    "-p": 90.2544,
+    "position": 75.3868,
+    "width": 79.184,
+    "relative width": 0.8619271841296037
+   },
+   "svhn_test": {
+    "Unstable Bridge": 98.7386,
+    "far": 98.8403,
+    "way": 94.0725,
+    "broken": 98.6924,
+    "-p": 98.69250000000001,
+    "position": 99.12689999999999,
+    "width": 82.95195,
+    "relative width": 0.8459148427438845
+   },
+   "celeba_test": {
+    "Unstable Bridge": 93.0181,
+    "far": 92.1304,
+    "way": 93.7593,
+    "broken": 86.27470000000001,
+    "-p": 86.27629999999999,
+    "position": 67.14670000000001,
+    "width": 95.24329999999999,
+    "relative width": 0.7867474236694402
+   },
+   "textures": {
+    "Unstable Bridge": 99.8418,
+    "far": 99.8359,
+    "way": 98.98209999999999,
+    "broken": 99.7734,
+    "-p": 99.77420000000001,
+    "position": 99.03790000000001,
+    "width": 86.81569999999999,
+    "relative width": 0.7861369158054248
+   },
+   "tin_val": {
+    "Unstable Bridge": 95.6699,
+    "far": 95.42779999999999,
+    "way": 92.37435,
+    "broken": 94.94355,
+    "-p": 94.94550000000001,
+    "position": 89.70565,
+    "width": 92.7643,
+    "relative width": 0.7765203500640714
+   },
+   "lsun_fix": {
+    "Unstable Bridge": 98.9122,
+    "far": 98.5599,
+    "way": 97.31255,
+    "broken": 98.66085,
+    "-p": 98.6622,
+    "position": 93.24015,
+    "width": 96.6938,
+    "relative width": 0.7228752038010774
+   },
+   "imagenet_fix": {
+    "Unstable Bridge": 98.554,
+    "far": 98.3156,
+    "way": 96.63505,
+    "broken": 97.63804999999999,
+    "-p": 97.64,
+    "position": 92.1292,
+    "width": 95.21085000000001,
+    "relative width": 0.7589300649609145
+   },
+   "imagenet32_val": {
+    "Unstable Bridge": 95.9876,
+    "far": 96.5128,
+    "way": 91.4765,
+    "broken": 94.3199,
+    "-p": 94.3198,
+    "position": 88.0118,
+    "width": 94.73255,
+    "relative width": 0.7614878334418693
+   },
+   "places365_val": {
+    "Unstable Bridge": 97.3553,
+    "far": 97.05749999999999,
+    "way": 94.93355,
+    "broken": 97.06479999999999,
+    "-p": 97.0642,
+    "position": 90.40915000000001,
+    "width": 94.6974,
+    "relative width": 0.748422745794582
+   },
+   "jpeg75": {
+    "Unstable Bridge": 73.1981,
+    "far": 72.81094999999999,
+    "way": 61.664249999999996,
+    "broken": 77.86149999999999,
+    "-p": 77.8633,
+    "position": 83.9435,
+    "width": 60.0086,
+    "relative width": 0.9588920174983925
+   },
+   "stl10": {
+    "Unstable Bridge": 80.2069,
+    "far": 82.35655,
+    "way": 73.9085,
+    "broken": 75.44105,
+    "-p": 75.44195,
+    "position": 75.9678,
+    "width": 78.31955,
+    "relative width": 0.8708645471589644
+   },
+   "cifar10.1": {
+    "Unstable Bridge": 61.22785,
+    "far": 60.2698,
+    "way": 59.1155,
+    "broken": 61.904925,
+    "-p": 61.90495,
+    "position": 55.5167,
+    "width": 58.9176,
+    "relative width": 0.9590554930674897
+   }
+  },
+  "16": {
+   "cifar100_test": {
+    "Unstable Bridge": 90.6524,
+    "far": 88.92219999999999,
+    "way": 89.0416,
+    "broken": 89.4658,
+    "-p": 89.46650000000001,
+    "position": 80.0816,
+    "width": 81.3284,
+    "relative width": 0.8566401416242417
+   },
+   "svhn_test": {
+    "Unstable Bridge": 97.6208,
+    "far": 98.5838,
+    "way": 87.1921,
+    "broken": 97.87125,
+    "-p": 97.8678,
+    "position": 97.6938,
+    "width": 87.8919,
+    "relative width": 0.8268849568808134
+   },
+   "celeba_test": {
+    "Unstable Bridge": 87.8244,
+    "far": 85.9979,
+    "way": 90.23585,
+    "broken": 81.6816,
+    "-p": 81.6823,
+    "position": 63.909000000000006,
+    "width": 87.93735000000001,
+    "relative width": 0.8409845327717784
+   },
+   "textures": {
+    "Unstable Bridge": 99.5536,
+    "far": 99.54509999999999,
+    "way": 97.95035,
+    "broken": 99.5065,
+    "-p": 99.5015,
+    "position": 98.2507,
+    "width": 80.7009,
+    "relative width": 0.8313362991847706
+   },
+   "tin_val": {
+    "Unstable Bridge": 93.0365,
+    "far": 91.9651,
+    "way": 90.75744999999999,
+    "broken": 92.57039999999999,
+    "-p": 92.57039999999999,
+    "position": 82.62705,
+    "width": 86.79735,
+    "relative width": 0.8191496240869179
+   },
+   "lsun_fix": {
+    "Unstable Bridge": 97.14779999999999,
+    "far": 95.4593,
+    "way": 95.21855000000001,
+    "broken": 97.43805,
+    "-p": 97.4333,
+    "position": 88.83755,
+    "width": 91.34465,
+    "relative width": 0.7756782490704849
+   },
+   "imagenet_fix": {
+    "Unstable Bridge": 96.25590000000001,
+    "far": 94.7933,
+    "way": 94.3709,
+    "broken": 95.7434,
+    "-p": 95.7421,
+    "position": 88.54235,
+    "width": 86.6677,
+    "relative width": 0.8187405717281843
+   },
+   "imagenet32_val": {
+    "Unstable Bridge": 93.4307,
+    "far": 92.7368,
+    "way": 90.95985,
+    "broken": 92.27495,
+    "-p": 92.2744,
+    "position": 85.5167,
+    "width": 86.36399999999999,
+    "relative width": 0.8239729458473749
+   },
+   "places365_val": {
+    "Unstable Bridge": 95.1289,
+    "far": 93.1852,
+    "way": 93.2124,
+    "broken": 95.7546,
+    "-p": 95.75200000000001,
+    "position": 85.74249999999999,
+    "width": 88.61255,
+    "relative width": 0.8055345154811395
+   },
+   "jpeg75": {
+    "Unstable Bridge": 54.119499999999995,
+    "far": 54.5847,
+    "way": 51.14675,
+    "broken": 54.4227,
+    "-p": 54.42360000000001,
+    "position": 58.9495,
+    "width": 49.269800000000004,
+    "relative width": 1.0061729155528212
+   },
+   "stl10": {
+    "Unstable Bridge": 70.9758,
+    "far": 69.71685,
+    "way": 69.6571,
+    "broken": 70.53055,
+    "-p": 70.53075,
+    "position": 70.14829999999999,
+    "width": 62.9447,
+    "relative width": 0.9395656011687501
+   },
+   "cifar10.1": {
+    "Unstable Bridge": 61.758599999999994,
+    "far": 61.222849999999994,
+    "way": 58.76145,
+    "broken": 62.546625,
+    "-p": 62.548049999999996,
+    "position": 59.2073,
+    "width": 58.73502499999999,
+    "relative width": 0.9636526423902488
+   }
+  },
+  "64": {
+   "cifar100_test": {
+    "Unstable Bridge": 83.2218,
+    "far": 81.6178,
+    "way": 80.06135,
+    "broken": 83.0395,
+    "-p": 83.041,
+    "position": 73.2159,
+    "width": 72.73530000000001,
+    "relative width": 0.8887059839868139
+   },
+   "svhn_test": {
+    "Unstable Bridge": 91.6979,
+    "far": 94.49109999999999,
+    "way": 72.36255,
+    "broken": 93.06015,
+    "-p": 93.0625,
+    "position": 84.10079999999999,
+    "width": 86.39949999999999,
+    "relative width": 0.8185311457372142
+   },
+   "celeba_test": {
+    "Unstable Bridge": 83.3035,
+    "far": 80.6902,
+    "way": 86.6193,
+    "broken": 75.3784,
+    "-p": 75.3787,
+    "position": 61.060950000000005,
+    "width": 77.2869,
+    "relative width": 0.8748535123755632
+   },
+   "textures": {
+    "Unstable Bridge": 98.10459999999999,
+    "far": 98.2551,
+    "way": 90.3703,
+    "broken": 98.27455,
+    "-p": 98.2752,
+    "position": 93.5842,
+    "width": 81.02709999999999,
+    "relative width": 0.8324841090687367
+   },
+   "tin_val": {
+    "Unstable Bridge": 87.39630000000001,
+    "far": 86.0143,
+    "way": 82.9271,
+    "broken": 87.8255,
+    "-p": 87.8275,
+    "position": 74.5137,
+    "width": 77.97534999999999,
+    "relative width": 0.8608129676362206
+   },
+   "lsun_fix": {
+    "Unstable Bridge": 89.84609999999999,
+    "far": 86.34349999999999,
+    "way": 86.59424999999999,
+    "broken": 91.7315,
+    "-p": 91.73320000000001,
+    "position": 74.0137,
+    "width": 81.3654,
+    "relative width": 0.8343306255578038
+   },
+   "imagenet_fix": {
+    "Unstable Bridge": 89.3381,
+    "far": 86.8265,
+    "way": 85.20205,
+    "broken": 90.0767,
+    "-p": 90.0762,
+    "position": 79.21135,
+    "width": 75.66145,
+    "relative width": 0.8757253993547193
+   },
+   "imagenet32_val": {
+    "Unstable Bridge": 86.4273,
+    "far": 84.8024,
+    "way": 82.66395,
+    "broken": 85.74135000000001,
+    "-p": 85.7405,
+    "position": 71.12180000000001,
+    "width": 77.35135,
+    "relative width": 0.8640318033623344
+   },
+   "places365_val": {
+    "Unstable Bridge": 87.7786,
+    "far": 84.79465,
+    "way": 83.87955000000001,
+    "broken": 89.78015,
+    "-p": 89.7817,
+    "position": 73.2748,
+    "width": 79.0048,
+    "relative width": 0.8505327049505478
+   },
+   "jpeg75": {
+    "Unstable Bridge": 50.820299999999996,
+    "far": 50.786699999999996,
+    "way": 50.532900000000005,
+    "broken": 51.04625,
+    "-p": 51.046899999999994,
+    "position": 49.52605,
+    "width": 51.213750000000005,
+    "relative width": 0.9919280724185224
+   },
+   "stl10": {
+    "Unstable Bridge": 66.6553,
+    "far": 65.5676,
+    "way": 64.41964999999999,
+    "broken": 66.29690000000001,
+    "-p": 66.2976,
+    "position": 67.23225000000001,
+    "width": 57.1847,
+    "relative width": 0.9711024179638837
+   },
+   "cifar10.1": {
+    "Unstable Bridge": 59.94024999999999,
+    "far": 59.709900000000005,
+    "way": 57.03405,
+    "broken": 60.840799999999994,
+    "-p": 60.83969999999999,
+    "position": 58.3803,
+    "width": 57.102325,
+    "relative width": 0.9653361306665077
+   }
+  }
+ },
+ "2": {
+  "1": {
+   "cifar100_test": {
+    "Unstable Bridge": 86.0818,
+    "far": 77.0057,
+    "way": 90.3013,
+    "broken": 88.11744999999999,
+    "-p": 88.1173,
+    "position": 64.27665,
+    "width": 75.9108,
+    "relative width": 0.8666617986738047
+   },
+   "svhn_test": {
+    "Unstable Bridge": 99.612,
+    "far": 99.5324,
+    "way": 96.61085,
+    "broken": 99.6698,
+    "-p": 99.6661,
+    "position": 99.3927,
+    "width": 91.94369999999999,
+    "relative width": 0.7955632462377181
+   },
+   "celeba_test": {
+    "Unstable Bridge": 94.9272,
+    "far": 94.0654,
+    "way": 93.23384999999999,
+    "broken": 88.3356,
+    "-p": 88.3343,
+    "position": 77.7257,
+    "width": 96.7118,
+    "relative width": 0.7617736512496351
+   },
+   "textures": {
+    "Unstable Bridge": 99.89320000000001,
+    "far": 99.89099999999999,
+    "way": 99.04005000000001,
+    "broken": 99.85135000000001,
+    "-p": 99.8489,
+    "position": 99.01385,
+    "width": 90.6132,
+    "relative width": 0.7398351968157221
+   },
+   "tin_val": {
+    "Unstable Bridge": 97.676,
+    "far": 97.66329999999999,
+    "way": 90.90575,
+    "broken": 97.6216,
+    "-p": 97.61999999999999,
+    "position": 91.17975,
+    "width": 97.0021,
+    "relative width": 0.7249430437369666
+   },
+   "lsun_fix": {
+    "Unstable Bridge": 99.309,
+    "far": 99.1528,
+    "way": 97.3508,
+    "broken": 98.85015,
+    "-p": 98.8461,
+    "position": 93.31325,
+    "width": 98.10079999999999,
+    "relative width": 0.6873526145781983
+   },
+   "imagenet_fix": {
+    "Unstable Bridge": 99.1421,
+    "far": 99.0088,
+    "way": 96.42975,
+    "broken": 98.2928,
+    "-p": 98.2902,
+    "position": 93.5218,
+    "width": 97.17125,
+    "relative width": 0.714450301320019
+   },
+   "imagenet32_val": {
+    "Unstable Bridge": 97.0634,
+    "far": 97.6583,
+    "way": 90.71235,
+    "broken": 94.99365,
+    "-p": 94.9924,
+    "position": 90.3595,
+    "width": 96.8432,
+    "relative width": 0.7205962416729509
+   },
+   "places365_val": {
+    "Unstable Bridge": 98.20020000000001,
+    "far": 98.2688,
+    "way": 94.74844999999999,
+    "broken": 97.44175,
+    "-p": 97.4378,
+    "position": 91.5715,
+    "width": 96.94080000000001,
+    "relative width": 0.7072575980184865
+   },
+   "jpeg75": {
+    "Unstable Bridge": 92.5504,
+    "far": 92.7426,
+    "way": 66.57665,
+    "broken": 95.51995,
+    "-p": 95.518,
+    "position": 95.7624,
+    "width": 81.3257,
+    "relative width": 0.8652118625364922
+   },
+   "stl10": {
+    "Unstable Bridge": 86.0084,
+    "far": 89.5005,
+    "way": 72.9358,
+    "broken": 77.41755,
+    "-p": 77.4168,
+    "position": 84.4385,
+    "width": 84.7719,
+    "relative width": 0.8348233962075721
+   },
+   "cifar10.1": {
+    "Unstable Bridge": 60.7316,
+    "far": 58.246275000000004,
+    "way": 60.57325,
+    "broken": 61.80235,
+    "-p": 61.803450000000005,
+    "position": 53.39317500000001,
+    "width": 58.02547500000001,
+    "relative width": 0.964802895941466
+   }
+  },
+  "4": {
+   "cifar100_test": {
+    "Unstable Bridge": 90.3874,
+    "far": 85.8537,
+    "way": 90.6365,
+    "broken": 90.2142,
+    "-p": 90.2155,
+    "position": 74.7385,
+    "width": 79.3036,
+    "relative width": 0.8580672230545009
+   },
+   "svhn_test": {
+    "Unstable Bridge": 98.7183,
+    "far": 98.6337,
+    "way": 93.63844999999999,
+    "broken": 98.7881,
+    "-p": 98.7872,
+    "position": 98.8574,
+    "width": 80.56365,
+    "relative width": 0.865310677536048
+   },
+   "celeba_test": {
+    "Unstable Bridge": 92.8516,
+    "far": 92.2748,
+    "way": 93.24625,
+    "broken": 86.0269,
+    "-p": 86.0259,
+    "position": 68.1683,
+    "width": 95.1897,
+    "relative width": 0.7883785780499578
+   },
+   "textures": {
+    "Unstable Bridge": 99.836,
+    "far": 99.83800000000001,
+    "way": 99.00685,
+    "broken": 99.75850000000001,
+    "-p": 99.7593,
+    "position": 99.02,
+    "width": 86.0565,
+    "relative width": 0.7856383236943117
+   },
+   "tin_val": {
+    "Unstable Bridge": 95.7545,
+    "far": 95.2742,
+    "way": 92.44704999999999,
+    "broken": 95.21039999999999,
+    "-p": 95.21,
+    "position": 89.4509,
+    "width": 92.0717,
+    "relative width": 0.7854589004653085
+   },
+   "lsun_fix": {
+    "Unstable Bridge": 99.0278,
+    "far": 98.7582,
+    "way": 97.27485,
+    "broken": 98.73904999999999,
+    "-p": 98.7393,
+    "position": 93.01405,
+    "width": 97.223,
+    "relative width": 0.7159568256795111
+   },
+   "imagenet_fix": {
+    "Unstable Bridge": 98.6708,
+    "far": 98.4002,
+    "way": 96.5379,
+    "broken": 97.79305000000001,
+    "-p": 97.7958,
+    "position": 92.13005,
+    "width": 95.3592,
+    "relative width": 0.7516383935060688
+   },
+   "imagenet32_val": {
+    "Unstable Bridge": 96.0125,
+    "far": 96.6314,
+    "way": 90.9652,
+    "broken": 94.43865,
+    "-p": 94.4381,
+    "position": 88.42410000000001,
+    "width": 94.9555,
+    "relative width": 0.7577141980990898
+   },
+   "places365_val": {
+    "Unstable Bridge": 97.46340000000001,
+    "far": 97.2543,
+    "way": 94.7785,
+    "broken": 97.16915,
+    "-p": 97.1674,
+    "position": 90.3092,
+    "width": 95.2623,
+    "relative width": 0.7424296764848517
+   },
+   "jpeg75": {
+    "Unstable Bridge": 74.625,
+    "far": 74.07515000000001,
+    "way": 62.69385,
+    "broken": 79.8218,
+    "-p": 79.8216,
+    "position": 83.52305,
+    "width": 63.698449999999994,
+    "relative width": 0.9448720917715414
+   },
+   "stl10": {
+    "Unstable Bridge": 80.1497,
+    "far": 82.3225,
+    "way": 73.74725,
+    "broken": 75.4487,
+    "-p": 75.4494,
+    "position": 76.0504,
+    "width": 78.5808,
+    "relative width": 0.8713244658343454
+   },
+   "cifar10.1": {
+    "Unstable Bridge": 61.34125,
+    "far": 60.1886,
+    "way": 59.44565000000001,
+    "broken": 62.2668,
+    "-p": 62.267475000000005,
+    "position": 55.523199999999996,
+    "width": 58.691325000000006,
+    "relative width": 0.9621347143423841
+   }
+  },
+  "16": {
+   "cifar100_test": {
+    "Unstable Bridge": 90.5614,
+    "far": 88.8351,
+    "way": 88.7888,
+    "broken": 89.40375,
+    "-p": 89.4057,
+    "position": 80.2132,
+    "width": 80.8561,
+    "relative width": 0.8545959063614126
+   },
+   "svhn_test": {
+    "Unstable Bridge": 97.5728,
+    "far": 98.4421,
+    "way": 87.82634999999999,
+    "broken": 97.88925,
+    "-p": 97.892,
+    "position": 97.4155,
+    "width": 87.31085,
+    "relative width": 0.8365461482599188
+   },
+   "celeba_test": {
+    "Unstable Bridge": 87.1809,
+    "far": 86.066,
+    "way": 88.9012,
+    "broken": 81.16839999999999,
+    "-p": 81.1682,
+    "position": 64.30825,
+    "width": 87.99249999999999,
+    "relative width": 0.8362692603455429
+   },
+   "textures": {
+    "Unstable Bridge": 99.5878,
+    "far": 99.5531,
+    "way": 98.14545,
+    "broken": 99.50995,
+    "-p": 99.5116,
+    "position": 98.367,
+    "width": 79.84615000000001,
+    "relative width": 0.8358285426297112
+   },
+   "tin_val": {
+    "Unstable Bridge": 92.97760000000001,
+    "far": 91.97965,
+    "way": 90.3807,
+    "broken": 92.52105,
+    "-p": 92.523,
+    "position": 82.5326,
+    "width": 86.5273,
+    "relative width": 0.8189255474287179
+   },
+   "lsun_fix": {
+    "Unstable Bridge": 97.3109,
+    "far": 95.87010000000001,
+    "way": 95.04820000000001,
+    "broken": 97.4959,
+    "-p": 97.5013,
+    "position": 88.8022,
+    "width": 91.62599999999999,
+    "relative width": 0.7724510036172666
+   },
+   "imagenet_fix": {
+    "Unstable Bridge": 96.2912,
+    "far": 94.8968,
+    "way": 94.17305,
+    "broken": 95.71025,
+    "-p": 95.7132,
+    "position": 88.31195,
+    "width": 87.1275,
+    "relative width": 0.8200896560555987
+   },
+   "imagenet32_val": {
+    "Unstable Bridge": 93.4663,
+    "far": 92.9123,
+    "way": 90.94364999999999,
+    "broken": 92.2445,
+    "-p": 92.2489,
+    "position": 86.0098,
+    "width": 86.54905000000001,
+    "relative width": 0.8203299910112696
+   },
+   "places365_val": {
+    "Unstable Bridge": 95.2072,
+    "far": 93.4352,
+    "way": 92.9294,
+    "broken": 95.69275,
+    "-p": 95.69539999999999,
+    "position": 85.83125,
+    "width": 88.5564,
+    "relative width": 0.799233211083964
+   },
+   "jpeg75": {
+    "Unstable Bridge": 54.1991,
+    "far": 54.473800000000004,
+    "way": 51.0571,
+    "broken": 54.89865,
+    "-p": 54.8993,
+    "position": 58.272,
+    "width": 49.25595,
+    "relative width": 1.0039339950844124
+   },
+   "stl10": {
+    "Unstable Bridge": 70.6652,
+    "far": 69.5446,
+    "way": 69.18299999999999,
+    "broken": 70.3541,
+    "-p": 70.3544,
+    "position": 69.7456,
+    "width": 63.166,
+    "relative width": 0.9373058231191299
+   },
+   "cifar10.1": {
+    "Unstable Bridge": 61.8135,
+    "far": 61.1792,
+    "way": 59.19655,
+    "broken": 62.6998,
+    "-p": 62.700199999999995,
+    "position": 59.175275000000006,
+    "width": 58.678875,
+    "relative width": 0.9630407755474024
+   }
+  },
+  "64": {
+   "cifar100_test": {
+    "Unstable Bridge": 83.3707,
+    "far": 81.55865,
+    "way": 80.53905,
+    "broken": 82.5327,
+    "-p": 82.53160000000001,
+    "position": 72.44874999999999,
+    "width": 71.892,
+    "relative width": 0.8951783409101932
+   },
+   "svhn_test": {
+    "Unstable Bridge": 92.36670000000001,
+    "far": 94.73245,
+    "way": 75.864,
+    "broken": 93.5272,
+    "-p": 93.5286,
+    "position": 82.96249999999999,
+    "width": 85.5042,
+    "relative width": 0.8254059213970778
+   },
+   "celeba_test": {
+    "Unstable Bridge": 82.7535,
+    "far": 80.3037,
+    "way": 86.09185000000001,
+    "broken": 74.64755,
+    "-p": 74.6462,
+    "position": 62.30565,
+    "width": 75.9953,
+    "relative width": 0.8823598352472749
+   },
+   "textures": {
+    "Unstable Bridge": 97.8493,
+    "far": 98.23819999999999,
+    "way": 90.0483,
+    "broken": 97.86965,
+    "-p": 97.868,
+    "position": 92.365,
+    "width": 80.9966,
+    "relative width": 0.833881883473797
+   },
+   "tin_val": {
+    "Unstable Bridge": 87.208,
+    "far": 85.79339999999999,
+    "way": 82.61110000000001,
+    "broken": 87.8975,
+    "-p": 87.896,
+    "position": 73.6191,
+    "width": 77.7504,
+    "relative width": 0.8607523231832641
+   },
+   "lsun_fix": {
+    "Unstable Bridge": 89.3404,
+    "far": 85.9268,
+    "way": 85.83505,
+    "broken": 91.13,
+    "-p": 91.1283,
+    "position": 73.4876,
+    "width": 80.28880000000001,
+    "relative width": 0.8474029484633517
+   },
+   "imagenet_fix": {
+    "Unstable Bridge": 88.90010000000001,
+    "far": 86.442,
+    "way": 85.09360000000001,
+    "broken": 89.78575,
+    "-p": 89.7852,
+    "position": 78.5944,
+    "width": 74.9946,
+    "relative width": 0.8827191168192626
+   },
+   "imagenet32_val": {
+    "Unstable Bridge": 85.9689,
+    "far": 84.367,
+    "way": 82.702,
+    "broken": 85.23485,
+    "-p": 85.2342,
+    "position": 70.19065,
+    "width": 76.5901,
+    "relative width": 0.8675010122097373
+   },
+   "places365_val": {
+    "Unstable Bridge": 87.5502,
+    "far": 84.2384,
+    "way": 84.04785,
+    "broken": 89.18639999999999,
+    "-p": 89.1866,
+    "position": 71.62855,
+    "width": 78.8529,
+    "relative width": 0.8540329226205584
+   },
+   "jpeg75": {
+    "Unstable Bridge": 50.8409,
+    "far": 50.81400000000001,
+    "way": 50.516850000000005,
+    "broken": 51.183800000000005,
+    "-p": 51.1821,
+    "position": 49.5517,
+    "width": 51.2811,
+    "relative width": 0.9961568247123008
+   },
+   "stl10": {
+    "Unstable Bridge": 66.2891,
+    "far": 65.07535,
+    "way": 63.8411,
+    "broken": 66.24759999999999,
+    "-p": 66.2477,
+    "position": 66.79095000000001,
+    "width": 56.83825,
+    "relative width": 0.9681590621406909
+   },
+   "cifar10.1": {
+    "Unstable Bridge": 59.73205,
+    "far": 59.226625,
+    "way": 57.3941,
+    "broken": 60.45057499999999,
+    "-p": 60.450174999999994,
+    "position": 57.6728,
+    "width": 56.7312,
+    "relative width": 0.9673937112964411
+   }
+  }
+ }
+}

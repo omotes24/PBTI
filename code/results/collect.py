@@ -39,7 +39,7 @@ def noise():
 
 
 def storage():
-    out = {n: load(f"{X}/storage/{n}.json") for n in ("example", "files", "cifar10")}
+    out = {"cifar10": load(f"{X}/storage/cifar10.json")}
     for n, prefix in (("same", "same_"), ("same_x16", "same_x16_")):
         out[n] = {str(s): load(f"{X}/storage/{prefix}s{s}.json") for s in range(3)}
     return out

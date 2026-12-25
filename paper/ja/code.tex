@@ -1,0 +1,126 @@
+% code.tex -- the computation as a whole
+\noindent\begin{minipage}{\textwidth}\footnotesize
+\begin{verbatim}
+def omega(beta):
+    # the threshold in units of the median singular value
+    low, high = (1 - beta ** 0.5) ** 2, (1 + beta ** 0.5) ** 2
+    x = torch.linspace(low, high, 200001).double()[1:-1]
+    mass = (((high - x) * (x - low)).sqrt() / x).cumsum(0)          # Marchenko-Pastur
+    median = x[(mass < mass[-1] / 2).sum()]
+    root = (beta ** 2 + 14 * beta + 1) ** 0.5
+    return ((2 * (beta + 1) + 8 * beta / (beta + 1 + root)) / median) ** 0.5
+\end{verbatim}
+\end{minipage}\par\vspace{2.0mm}\noindent\begin{minipage}{\textwidth}\footnotesize
+\begin{verbatim}
+def signal_axes(V):
+    # V [N, D]: one part of the positions of the training images, minus their mean
+    _, s, axes = torch.linalg.svd(V, full_matrices=False)
+    return axes[s > omega(min(V.shape) / max(V.shape)) * s.median()].T
+\end{verbatim}
+\end{minipage}\par\vspace{2.0mm}\noindent\begin{minipage}{\textwidth}\footnotesize
+\begin{verbatim}
+def bridge(X, broken):
+    # X [N, K]: the training images;  broken [N, B, K]: the same, broken in B ways
+    mean = broken.mean(1)
+    size, axes = torch.linalg.eigh(X.T @ X / len(X))
+    R = axes / size.sqrt()                              # x @ R has the covariance 1
+    factor, turn = torch.linalg.eigh(R.T @ torch.cov(mean.T, correction=0) @ R)
+    return R @ turn, factor.log()                       # y = x @ (R @ turn), log lambda
+\end{verbatim}
+\end{minipage}\par\vspace{2.0mm}\noindent\begin{minipage}{\textwidth}\footnotesize
+\begin{verbatim}
+def degree(y, log_factor):
+    return y ** 2 @ log_factor / (y ** 2).sum(1)        # b(x); it grows with p(x)
+\end{verbatim}
+\end{minipage}\par\vspace{2.0mm}\noindent\begin{minipage}{\textwidth}\footnotesize
+\begin{verbatim}
+def degree_without(Y, C, log_factor):
+    # b of every training image, S and C from the others
+    # Y, C [N, K]: the coordinates y of the images and of their broken positions
+    n, factor = len(Y) - 1, log_factor.exp()
+    t = torch.arange(float(log_factor.min()) - 22, float(log_factor.max()) + 22, 0.5).exp()
+    inverse, size = 1 / (factor[:, None] + t), (Y ** 2).sum(1)
+    e, a = Y / size.sqrt()[:, None], (1 - size / n) ** -0.5 - 1
+    C = C + (a * (e * C).sum(1))[:, None] * e
+    ee, ec, cc = e ** 2 @ inverse, (e * C) @ inverse, C ** 2 @ inverse
+    r, q, el = (e ** 2 @ factor)[:, None], (e * C).sum(1)[:, None], 1 - t * ee
+    G = torch.stack([ee, el, ec, el, r - t * el, q - t * ec, ec, q - t * ec, cc], 2)
+    G = G.unflatten(2, (3, 3))
+    W = torch.zeros(len(Y), 1, 3, 3)
+    W[:, 0, 0, 0], W[:, 0, 0, 1], W[:, 0, 1, 0], W[:, 0, 2, 2] = a * a * r[:, 0], a, a, -1 / n
+    less = G[..., :1].mT @ torch.linalg.solve(torch.eye(3) + W @ G, W @ G[..., :1])
+    return ((1 / (1 + t) - ee + less[..., 0, 0]) * t).sum(1) / 2
+\end{verbatim}
+\end{minipage}\par\vspace{2.0mm}\noindent\begin{minipage}{\textwidth}\footnotesize
+\begin{verbatim}
+def lengths(x, sides):
+    # length of the coordinates in every part;  sides: how many axes each part has
+    return torch.stack([c.norm(dim=-1) for c in x.split(sides, -1)], -1)
+\end{verbatim}
+\end{minipage}\par\vspace{2.0mm}\noindent\begin{minipage}{\textwidth}\footnotesize
+\begin{verbatim}
+def effect(X, Y, broken, sides):
+    own = ((1 + (Y ** 2).sum(1)) / len(Y))[:, None]     # weight of an image in its own fit
+    maps, logs = [], []
+    for b in range(broken.shape[1]):
+        moved = broken[:, b] - X
+        shift = moved.mean(0)
+        M = Y.T @ (moved - shift) / len(Y)
+        left = (moved - shift - Y @ M) / (1 - own)      # what the fit without the image leaves
+        maps.append((M, shift))
+        logs.append(lengths(moved - left, sides).log())
+    return maps, torch.stack(logs).mean(0).exp()        # widths of the training images [N, 4]
+\end{verbatim}
+\end{minipage}\par\vspace{2.0mm}\noindent\begin{minipage}{\textwidth}\footnotesize
+\begin{verbatim}
+def width(y, maps, sides):
+    return torch.stack([lengths(y @ M + shift, sides).log() for M, shift in maps]).mean(0).exp()
+\end{verbatim}
+\end{minipage}\par\vspace{2.0mm}\noindent\begin{minipage}{\textwidth}\footnotesize
+\begin{verbatim}
+def distance(x, tau, X, Tau, sides):
+    total = 0
+    for p, (a, b) in enumerate(zip(x.split(sides, 1), X.split(sides, 1))):
+        t, T = tau[:, p, None], Tau[None, :, p]
+        c = 1 + (torch.cdist(a, b) ** 2 + (t - T) ** 2) / (2 * t * T)
+        total = total + torch.acosh(c) ** 2
+    return (total / len(sides)).sqrt()
+\end{verbatim}
+\end{minipage}\par\vspace{2.0mm}\noindent\begin{minipage}{\textwidth}\footnotesize
+\begin{verbatim}
+def mean_of_minima(rho):
+    # the training images are in a random order
+    means = [rho.mean(1)]
+    while rho.shape[1] > 1:
+        rho = torch.cat([rho, rho[:, -1:]], 1) if rho.shape[1] % 2 else rho
+        rho = torch.minimum(rho[:, ::2], rho[:, 1::2])
+        means.append(rho.mean(1))
+    return sum(means) / len(means)
+\end{verbatim}
+\end{minipage}\par\vspace{2.0mm}\noindent\begin{minipage}{\textwidth}\footnotesize
+\begin{verbatim}
+def log_share(value, of_training):
+    # the share of the training images, x among them, that are at least as unfamiliar
+    count = (of_training[None] >= value[:, None]).sum(1)
+    return ((1 + count) / (1 + len(of_training))).log()
+\end{verbatim}
+\end{minipage}\par\vspace{2.0mm}\noindent\begin{minipage}{\textwidth}\footnotesize
+\begin{verbatim}
+def score(x, z, X, Z, Z_T, broken, sides):
+    # x, X: coordinates of the inputs and of the training images on the signal axes
+    # z, Z, Z_T: strengths of the inputs, the training images, the transposed ones
+    to_y, log_factor = bridge(X, broken)
+    y, Y = x @ to_y, X @ to_y
+    maps, Tau = effect(X, Y, broken, sides)
+    rho = distance(X, Tau, X, Tau, sides).fill_diagonal_(float("inf"))
+    near = rho.topk(2, largest=False)[0]
+    d = 1 / (near[:, 1] - near[:, 0]).mean()
+    far = -d * mean_of_minima(distance(x, width(y, maps, sides), X, Tau, sides))
+    g = torch.linalg.solve(torch.cov(Z.T), Z_T.mean(0) - Z.mean(0))
+    way = log_share(z @ g, Z @ g)
+    mean = broken.mean(1)
+    of_training = degree_without(Y, (mean - mean.mean(0)) @ to_y, log_factor)
+    broken_as_x = log_share(degree(y, log_factor), of_training)
+    return far + way + broken_as_x
+\end{verbatim}
+\end{minipage}\par\vspace{4mm}

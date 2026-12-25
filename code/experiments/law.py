@@ -1,4 +1,4 @@
-"""The law of unfamiliar images (Sections 4.2, 4.6 and 6.4, two tables of the appendix).
+"""The law of unfamiliar images (Sections 4.2, 4.6, 6.4 and 6.5, three tables of the appendix).
 
     python experiments/law.py --model edmc10                                -> law/<model>.json
     python experiments/law.py --model flow_cifar10 --other                  the readings that other_models/run.py --store has kept

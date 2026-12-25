@@ -1,4 +1,4 @@
-"""Out-of-distribution images among the training images that are kept (Section 6.5 and a table of the appendix).
+"""Out-of-distribution images among the training images that are kept (Section 6.6 and a table of the appendix).
 
     python experiments/contamination.py --model edmc10       -> contamination/<model>.json:
                                                                 {share: {'clean' | 'mixed': {set: {score: AUROC}}}}
