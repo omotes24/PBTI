@@ -1,6 +1,6 @@
 # 論文の LaTeX ソース
 
-[`../UnstableBridge_JA.pdf`](../UnstableBridge_JA.pdf) のソースです。MIRU の公式クラス(`miru2025j.cls`、変更なし)を使います。
+[`../PBTI_JA.pdf`](../PBTI_JA.pdf) のソースです。MIRU の公式クラス(`miru2025j.cls`、変更なし)を使います。
 
 `latexmk main.tex` で組めます(pLaTeX、pBibTeX、dvipdfmx。設定は `latexmkrc`)。Overleaf では、コンパイラに LaTeX を選びます。
 

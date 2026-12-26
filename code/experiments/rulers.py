@@ -5,7 +5,7 @@
 
 Evaluation images; reads the features of scripts/extract.py (evaluation: --measure).  A ruler changes the distance rho of an image to a training
 image; the average over the training images (nested minima), and the way from the growth of the distance to a log density (d), are the same for
-all of them: the score is - d rhobar, and with ', all' the two other terms of Unstable Bridge are added.
+all of them: the score is - d rhobar, and with ', all' the two other terms of PBTI are added.
 
     none            rho = log |v - v'|, all coordinates of the position
     std             the same, every coordinate divided by its standard deviation over the training images
@@ -18,7 +18,7 @@ all of them: the score is - d rhobar, and with ', all' the two other terms of Un
     another image's the width of a training image drawn at random in place of that of the image that is judged
     exchanged       the widths of the training images dealt out among them
     measured        widths measured by breaking every image, also the one that is judged
-    Unstable Bridge the widths that follow from the position
+    PBTI            the widths that follow from the position
     way, broken, -p, width, measured width      without the training images one by one
 """
 

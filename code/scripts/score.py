@@ -1,10 +1,10 @@
-"""Scores of every image of a split, for Unstable Bridge and for its terms.  Larger = more in-distribution.
+"""Scores of every image of a split, for PBTI and for its terms.  Larger = more in-distribution.
 
     python scripts/score.py --model edmc10 --split evaluation --seeds 0,1,2
 
 Reads the features of scripts/extract.py (bank and split) -> <out>/scores/<split>/<model>_s<seed>.npz with the keys '<set>|<score>':
 
-    Unstable Bridge     the score of the paper (Eq. 12)
+    PBTI                the score of the paper (Eq. 12)
     far, way, broken    its three terms
     -p                  minus p(x), how broken the image is (0 whole, 1 broken)
     position            no ruler: the distance is log |x - x'|
@@ -21,9 +21,9 @@ import numpy as np
 import torch
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from unstable_bridge import data
-from unstable_bridge.network import Reading
-from unstable_bridge.score import NAME, Bank, Measured
+from pbti import data
+from pbti.network import Reading
+from pbti.score import NAME, Bank, Measured
 
 p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 p.add_argument("--model", required=True, choices=data.KEYS)

@@ -7,7 +7,7 @@ The CIFAR-10 networks of Section 4.5:
     ... --out c050 --transposed 0.5        half of the images, drawn anew each time, with rows and columns exchanged
     ... --out j100 --patches 4             the 4 x 4 patches of every image in a new random order each time
 
--> $BRIDGE_ROOT/ckpt/<out>/final.pt and snapshot_<n>M.pt: dict(cfg, ema, net, images, train_idx); Unstable Bridge reads the EMA weights.
+-> $PBTI_ROOT/ckpt/<out>/final.pt and snapshot_<n>M.pt: dict(cfg, ema, net, images, train_idx); PBTI reads the EMA weights.
 5,000 images drawn with a fixed seed are kept out of the training.
 """
 
@@ -24,11 +24,11 @@ import torch
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from unet import EDMNet
 
-ROOT = os.environ.get("BRIDGE_ROOT", os.path.expanduser("~/bridge_work"))
+ROOT = os.environ.get("PBTI_ROOT", os.path.expanduser("~/pbti_work"))
 
 p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-p.add_argument("--data", required=True, help="name of the array under $BRIDGE_ROOT/data/npy")
-p.add_argument("--out", required=True, help="folder under $BRIDGE_ROOT/ckpt")
+p.add_argument("--data", required=True, help="name of the array under $PBTI_ROOT/data/npy")
+p.add_argument("--out", required=True, help="folder under $PBTI_ROOT/ckpt")
 p.add_argument("--arch", default="s")
 p.add_argument("--held_out", type=int, default=5000)
 p.add_argument("--batch", type=int, default=128)

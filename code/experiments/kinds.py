@@ -1,4 +1,4 @@
-"""What Unstable Bridge reacts to as the noise grows (a figure of the appendix): other kinds of things, other sources, other storage.  CIFAR-10 model.
+"""What PBTI reacts to as the noise grows (a figure of the appendix): other kinds of things, other sources, other storage.  CIFAR-10 model.
 
     python experiments/kinds.py --times 1,4,16,64 --seed 0      -> kinds_s0.json: {times: {set: {score: AUROC, 'relative width': ratio}}}
 

@@ -7,7 +7,7 @@
     python train/flow_matching.py --data celeba_train     --out fm_celeba --mirrored
     python train/flow_matching.py --data g32_fmnist_train --out fm_fashionmnist
 
--> $BRIDGE_ROOT/ckpt/<out>/final.pt.  load(path, device) returns the network as a denoiser (unstable_bridge/models.py).
+-> $PBTI_ROOT/ckpt/<out>/final.pt.  load(path, device) returns the network as a denoiser (pbti/models.py).
 """
 
 import argparse
@@ -23,7 +23,7 @@ import torch
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from unet import song_unet
 
-ROOT = os.environ.get("BRIDGE_ROOT", os.path.expanduser("~/bridge_work"))
+ROOT = os.environ.get("PBTI_ROOT", os.path.expanduser("~/pbti_work"))
 
 
 class FlowNet(torch.nn.Module):

@@ -1,8 +1,8 @@
 """Traces of how a file was stored (Sections 4.6 and 6.6, and the table of ImageNet-64 without the traces in the appendix).
 
     python experiments/storage.py --prepare                 the images -> runs/experiments/storage/images/<set>.npy [n, 2, 64, 64, 3]
-    python experiments/storage.py --same                    -> storage/same_s<seed>.json     (Unstable Bridge, its terms, CFS)
-    python experiments/storage.py --same --times 16         -> storage/same_x16_s<seed>.json     (Unstable Bridge and its terms)
+    python experiments/storage.py --same                    -> storage/same_s<seed>.json     (PBTI, its terms, CFS)
+    python experiments/storage.py --same --times 16         -> storage/same_x16_s<seed>.json     (PBTI and its terms)
     python experiments/storage.py --path                    -> storage/jpeg_bank.npz   (positions of the training images of the second kind)
     python experiments/storage.py --cifar10                 -> storage/cifar10.json    (the CIFAR-10 model with large photographs)
 

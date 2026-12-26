@@ -14,8 +14,8 @@ import torch
 
 CODE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path[:0] = [CODE, f"{CODE}/prior_detectors"]
-from unstable_bridge import data
-from unstable_bridge.data import (
+from pbti import data
+from pbti.data import (
     CONFIG,
     KEYS,
     ROOT,
@@ -29,8 +29,8 @@ from unstable_bridge.data import (
     split,
     to_tensor,
 )
-from unstable_bridge.network import BREAKS, OF_THE_INPUT, Reader, Reading, Stop, coordinates, describe, on_maps, output, shared_noise, spread_and_peak, strength
-from unstable_bridge.score import NAME, Axes, Bank, Effect, Law, Measured, Share, auroc, fpr95, nested_minima
+from pbti.network import BREAKS, OF_THE_INPUT, Reader, Reading, Stop, coordinates, describe, on_maps, output, shared_noise, spread_and_peak, strength
+from pbti.score import NAME, Axes, Bank, Effect, Law, Measured, Share, auroc, fpr95, nested_minima
 
 RUNS = f"{ROOT}/runs"
 OUT = f"{RUNS}/experiments"

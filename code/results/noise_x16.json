@@ -1,7 +1,7 @@
 {
  "evaluation": {
   "edmc10": {
-   "Unstable Bridge": {
+   "PBTI": {
     "cifar100_test": [
      91.84747500000002,
      42.38333333333333
@@ -319,7 +319,7 @@
    }
   },
   "l6svhn": {
-   "Unstable Bridge": {
+   "PBTI": {
     "cifar10_test": [
      98.16771666666666,
      10.45
@@ -637,7 +637,7 @@
    }
   },
   "dpceleba": {
-   "Unstable Bridge": {
+   "PBTI": {
     "cifar10_test": [
      99.99945833333334,
      0.0
@@ -955,7 +955,7 @@
    }
   },
   "in64": {
-   "Unstable Bridge": {
+   "PBTI": {
     "in64_ssb_hard": [
      59.94096666666667,
      82.85
@@ -1207,7 +1207,7 @@
    }
   },
   "fmnist": {
-   "Unstable Bridge": {
+   "PBTI": {
     "g32_mnist_test": [
      99.99807500000001,
      0.0
@@ -1362,7 +1362,7 @@
  },
  "other_sources": {
   "in64": {
-   "Unstable Bridge": {
+   "PBTI": {
     "in64_stl10_test": [
      35.129149999999996,
      98.1

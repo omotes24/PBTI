@@ -4,7 +4,7 @@
 
 The mean of a data set is over its natural out-of-distribution sets (not the upside-down images, not the synthetic sets), after
 the mean over the noise seeds.  The 95 % intervals come from 2,000 resamples of the images, the same for all scores.  'advantage': the AUROC
-of Unstable Bridge minus that of the score, with its interval.
+of PBTI minus that of the score, with its interval.
 --also adds the scores of other detectors: a folder of files <model>_s<seed>.npz with keys '<set>|<score>'.
 """
 
@@ -17,8 +17,8 @@ import numpy as np
 import torch
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from unstable_bridge import data
-from unstable_bridge.score import NAME, auroc, fpr95
+from pbti import data
+from pbti.score import NAME, auroc, fpr95
 
 p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 p.add_argument("--split", required=True)

@@ -5,7 +5,7 @@
                                           contamination shared sources exchanged shuffled matched storage choices train_images breaks
                                           processed unused noise stage width_from_position
 
-AUROC in %, FPR95 in %.  'far', 'way' and 'broken' are the three terms of Unstable Bridge: how many training images lie near the image, have
+AUROC in %, FPR95 in %.  'far', 'way' and 'broken' are the three terms of PBTI: how many training images lie near the image, have
 moved as far the way that breaking moves them, and are as broken.  '-p': p(x) itself.  'measured': widths that are measured by breaking the
 images that are judged as well.
 """
@@ -17,7 +17,7 @@ import sys
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-NAME = "Unstable Bridge"
+NAME = "PBTI"
 KEYS = ["edmc10", "l6svhn", "dpceleba", "in64", "fmnist"]
 HEAD = ["CIFAR-10", "SVHN", "CelebA", "ImageNet-64", "FashionMNIST"]
 FOUR = ["in64_ninco", "in64_inaturalist", "in64_textures", "in64_openimage_o"]
@@ -46,7 +46,7 @@ def main():
     row = lambda n, v: [n, *v["auroc_per_id"].values(), v["auroc"], v["fpr95"], v["upside_down"]]
     head = HEAD + ["mean", "FPR95", "upside down"]
     own = (*TERMS, "position", "width", "measured")
-    show("Comparison with prior detectors, and the parts of Unstable Bridge, 2,000 images per set", head, [row(n, m[n]) for n in ("CFS", "CFS-kNN", *own, NAME)])
+    show("Comparison with prior detectors, and the parts of PBTI, 2,000 images per set", head, [row(n, m[n]) for n in ("CFS", "CFS-kNN", *own, NAME)])
     names = ("NLL", "IC (PNG)", "IC (JPEG2000)", "TT", "MSMA-type", "DiffPath", "GEPC", "EigenScore", NAME)
     show("The same, 500 images per set", head, [row(n, c[n]) for n in names])
     b, d = m[NAME], m["CFS-kNN"]["advantage"]

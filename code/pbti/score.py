@@ -47,7 +47,7 @@ import numpy as np
 import torch
 from scipy.stats import rankdata
 
-NAME = "Unstable Bridge"
+NAME = "PBTI"
 CHUNK = 5000
 
 
@@ -278,7 +278,7 @@ class Bank:
     """The training images that are kept.
 
     bank = Bank(training, device)     training: Reading of these images, read with training=True
-    bank.score(reading)               {"Unstable Bridge": S, "far": - d rhobar, "way": log P_way, "broken": log P_broken, "-p", "position",
+    bank.score(reading)               {"PBTI": S, "far": - d rhobar, "way": log P_way, "broken": log P_broken, "-p", "position",
                                       "width"}, each [n]
 
     -p          minus p(x), how broken the image is: 0 whole, 1 broken

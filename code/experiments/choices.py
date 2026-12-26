@@ -1,4 +1,4 @@
-"""The choices of Unstable Bridge, replaced one at a time (tables of the appendix).
+"""The choices of PBTI, replaced one at a time (tables of the appendix).
 
     python experiments/choices.py --model edmc10     -> choices/<model>.json: {choice: {alternative: [mean AUROC, mean FPR95]}}
 

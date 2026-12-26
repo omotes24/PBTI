@@ -193,7 +193,7 @@ $8\times8$ より粗い段をもつモデルでは, 粗い段のブロックも�
 \label{tab:src}
 \centering\footnotesize\setlength{\tabcolsep}{5pt}
 \begin{tabular}{@{}llcc@{}}\toprule
-画像の集合 & 写っているもの & \two{壊れ具合}{だけ} & \two{Unstable}{Bridge}\\\midrule
+画像の集合 & 写っているもの & \two{壊れ具合}{だけ} & \method\\\midrule
 \inputrows{tab_src}\bottomrule
 \end{tabular}
 \end{minipage}\hfill\begin{minipage}[t]{0.49\textwidth}\capwidth\linewidth\ecapwidth\linewidth
@@ -245,7 +245,7 @@ $8\times8$ より粗い段をもつモデルでは, 粗い段のブロックも�
 \centering\footnotesize\setlength{\tabcolsep}{4.6pt}
 \begin{tabular}{@{}l@{\hskip 10pt}cccc@{\hskip 14pt}cccc@{}}\toprule
  & \multicolumn{4}{c}{配布されているファイル} & \multicolumn{4}{c}{すべて同じ JPEG で保存し直す}\\\cmidrule(r{10pt}){2-5}\cmidrule(){6-9}
-分布外 & CFS & CFS-kNN & \two{Unstable}{Bridge} & \two{Unstable}{Bridge, 16倍} & CFS & CFS-kNN & \two{Unstable}{Bridge} & \two{Unstable}{Bridge, 16倍}\\\midrule
+分布外 & CFS & CFS-kNN & \method & \two{\method,}{16倍} & CFS & CFS-kNN & \method & \two{\method,}{16倍}\\\midrule
 \inputrows{tab_noise}\bottomrule
 \end{tabular}
 \end{table}
@@ -315,7 +315,7 @@ VAE & 4つのデータセット & $32^2$ の画素 & 29 & 7--21 & 2688 & 22 & 0 
 \centering\footnotesize\setlength{\tabcolsep}{1.9pt}
 \begin{tabular}{@{}lll@{\hskip 6pt}ccccccc@{\hskip 7pt}ccc@{}}\toprule
  & & & \multicolumn{7}{c}{AUROC} & \multicolumn{3}{c}{FPR95}\\\cmidrule(r{6pt}){4-10}\cmidrule(){11-13}
-モデル & 分布内 & 分布外 & CFS & kNN & 位置 & 近い & 寄り & 壊れ & \two{Unstable}{Bridge} & CFS & kNN & \two{Unstable}{Bridge}\\\midrule
+モデル & 分布内 & 分布外 & CFS & kNN & 位置 & 近い & 寄り & 壊れ & \method & CFS & kNN & \method\\\midrule
 \inputrows{tab_otherfull}\bottomrule
 \end{tabular}
 \end{table}
@@ -326,7 +326,7 @@ VAE & 4つのデータセット & $32^2$ の画素 & 29 & 7--21 & 2688 & 22 & 0 
 \centering\footnotesize\setlength{\tabcolsep}{5.0pt}
 \begin{tabular}{@{}lll@{\hskip 12pt}ccc@{\hskip 12pt}ccc@{}}\toprule
  & & & \multicolumn{3}{c}{規則の値} & \multicolumn{3}{c}{16倍}\\\cmidrule(r{8pt}){4-6}\cmidrule(){7-9}
-モデル & 分布内 & 分布外 & $\sigma$ & \two{壊れ具合}{だけ} & \two{Unstable}{Bridge} & $\sigma$ & \two{壊れ具合}{だけ} & \two{Unstable}{Bridge}\\\midrule
+モデル & 分布内 & 分布外 & $\sigma$ & \two{壊れ具合}{だけ} & \method & $\sigma$ & \two{壊れ具合}{だけ} & \method\\\midrule
 \inputrows{tab_ext}\bottomrule
 \end{tabular}
 \end{table}
@@ -424,7 +424,7 @@ VAE & 4つのデータセット & $32^2$ の画素 & 29 & 7--21 & 2688 & 22 & 0 
 \label{tab:pairs}
 \centering\scriptsize\setlength{\tabcolsep}{3.0pt}\renewcommand{\arraystretch}{0.96}
 \begin{tabular}{@{}l*{6}{rr}@{}}\toprule
- & \multicolumn{2}{c}{CFS} & \multicolumn{2}{c}{CFS-kNN} & \multicolumn{2}{c}{近い} & \multicolumn{2}{c}{寄り} & \multicolumn{2}{c}{壊れ} & \multicolumn{2}{c}{\two{Unstable}{Bridge}}\\\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}\cmidrule(l){12-13}
+ & \multicolumn{2}{c}{CFS} & \multicolumn{2}{c}{CFS-kNN} & \multicolumn{2}{c}{近い} & \multicolumn{2}{c}{寄り} & \multicolumn{2}{c}{壊れ} & \multicolumn{2}{c}{\method}\\\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}\cmidrule(l){12-13}
 分布外 & AUC & FPR & AUC & FPR & AUC & FPR & AUC & FPR & AUC & FPR & AUC & FPR\\\midrule
 \inputrows{tab_pairs_a}\midrule
 \inputrows{tab_pairs_b}\bottomrule

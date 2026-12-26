@@ -4,8 +4,8 @@ sets of a split.
     python scripts/extract.py --model edmc10 --split bank       --seeds 0,1,2
     python scripts/extract.py --model edmc10 --split evaluation --seeds 0,1,2
 
--> <out>/features/<split>/s<seed>/<model>/<set>.npz: a Reading (unstable_bridge/network.py) and the indices of the images
-Files that exist are kept.  <out>: $BRIDGE_ROOT/runs.  --measure: also breaks the images of the split and stores the measured widths; the
+-> <out>/features/<split>/s<seed>/<model>/<set>.npz: a Reading (pbti/network.py) and the indices of the images
+Files that exist are kept.  <out>: $PBTI_ROOT/runs.  --measure: also breaks the images of the split and stores the measured widths; the
 score does not use them, some experiments of the appendix do.  --plain: without compiling the blocks (the same numbers up to rounding).
 """
 
@@ -18,7 +18,7 @@ import numpy as np
 import torch
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from unstable_bridge import data
+from pbti import data
 
 p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 p.add_argument("--model", required=True, choices=data.KEYS)

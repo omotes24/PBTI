@@ -1,11 +1,11 @@
-"""Time per image of Unstable Bridge, CFS and CFS-kNN, from the uint8 image to the score, all in half precision (Section 6.2).
+"""Time per image of PBTI, CFS and CFS-kNN, from the uint8 image to the score, all in half precision (Section 6.2).
 
     python experiments/time_per_image.py --model edmc10       -> time_per_image/<model>.json: {detector: {'median' | 'smallest': milliseconds}}
 
 In one session, in turn, 9 rounds; training images as inputs.  The machine was shared, so the paper gives the smallest value of the 9 rounds, as
 the mean over the five models.  Every detector is treated alike: the small operations of its blocks are fused (torch.compile), and its pass
 stops after the last block that it reads.  'measured': the score with widths that are measured by breaking the image that is judged, for
-comparison.  'pass': the pass of Unstable Bridge with the reading of the maps, without the score.  --plain: without fusing.  Needs the features of the training images that are kept (scripts/extract.py --split bank).
+comparison.  'pass': the pass of PBTI with the reading of the maps, without the score.  --plain: without fusing.  Needs the features of the training images that are kept (scripts/extract.py --split bank).
 """
 
 import argparse
@@ -13,8 +13,8 @@ import argparse
 from common import *
 from cfs import CFS, describe
 
-from unstable_bridge.network import compile_block, list_blocks
-from unstable_bridge.score import Measured
+from pbti.network import compile_block, list_blocks
+from pbti.score import Measured
 
 p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 p.add_argument("--model", required=True, choices=KEYS)
@@ -65,7 +65,7 @@ for name in cfs.blocks:
     cfs.modules[name].register_forward_hook(keep(name))
 
 
-def bridge(x):
+def pbti_score(x):
     return sum(bank.terms(net(to_tensor(x, device)))[:3]).cpu()
 
 
@@ -95,7 +95,7 @@ def cfs_knn(x):
     return -torch.cdist(standardized(x).float(), cfs.bank).topk(10, 1, largest=False)[0].mean(1).cpu()
 
 
-detectors, seconds = {NAME: bridge, "pass": only_the_pass, "measured": measured, "CFS": cfs_diagonal, "CFS-kNN": cfs_knn}, {}
+detectors, seconds = {NAME: pbti_score, "pass": only_the_pass, "measured": measured, "CFS": cfs_diagonal, "CFS-kNN": cfs_knn}, {}
 with torch.no_grad():
     for name, f in detectors.items():
         for _ in range(3):

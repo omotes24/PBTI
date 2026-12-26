@@ -1,12 +1,12 @@
 """Where the original files of the data sets are.
 
-What the scripts can download goes to $BRIDGE_ROOT/data/raw by itself.  The data sets below have to be obtained by hand: put the folders, or
-links to them, under $BRIDGE_ROOT/data/raw with these names.
+What the scripts can download goes to $PBTI_ROOT/data/raw by itself.  The data sets below have to be obtained by hand: put the folders, or
+links to them, under $PBTI_ROOT/data/raw with these names.
 """
 
 import os
 
-ROOT = os.environ.get("BRIDGE_ROOT", os.path.expanduser("~/bridge_work"))
+ROOT = os.environ.get("PBTI_ROOT", os.path.expanduser("~/pbti_work"))
 DATA = f"{ROOT}/data"
 RAW, NPY = f"{DATA}/raw", f"{DATA}/npy"
 os.makedirs(RAW, exist_ok=True)

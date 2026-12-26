@@ -4,7 +4,7 @@
 
 exchanged    the images of CIFAR-10, SVHN and CelebA in each of the three models: median of p(x), AUROC of -p(x) against the model's own
              images, measured width relative to the model's own images (extract the evaluation split with --measure)
-matched      AUROC of -p(x) and of Unstable Bridge when as many images of both sets are taken from each of 20 bins of a statistic
+matched      AUROC of -p(x) and of PBTI when as many images of both sets are taken from each of 20 bins of a statistic
 correlation  rank correlation of the statistic with p(x) inside a set
 
 Statistics: contrast (standard deviation of the pixels), length of the PNG file, mean difference of neighbouring pixels, energy of the

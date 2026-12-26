@@ -1,7 +1,7 @@
 {
  "GPU": "NVIDIA GeForce RTX 2080 Ti",
  "edmc10": {
-  "Unstable Bridge": {
+  "PBTI": {
    "median": 0.4798537497554207,
    "smallest": 0.4645046864898177
   },
@@ -23,7 +23,7 @@
   }
  },
  "l6svhn": {
-  "Unstable Bridge": {
+  "PBTI": {
    "median": 0.13742224499583244,
    "smallest": 0.1355751532537397
   },
@@ -45,7 +45,7 @@
   }
  },
  "dpceleba": {
-  "Unstable Bridge": {
+  "PBTI": {
    "median": 0.2479399972507963,
    "smallest": 0.24461481724574696
   },
@@ -67,7 +67,7 @@
   }
  },
  "in64": {
-  "Unstable Bridge": {
+  "PBTI": {
    "median": 0.9153347297542496,
    "smallest": 0.882864594750572
   },
@@ -89,7 +89,7 @@
   }
  },
  "fmnist": {
-  "Unstable Bridge": {
+  "PBTI": {
    "median": 0.13809213775675744,
    "smallest": 0.13640320200647693
   },

@@ -1,7 +1,7 @@
-"""Unstable Bridge with another generative model (Section 6.4 and tables of the appendix).
+"""PBTI with another generative model (Section 6.4 and tables of the appendix).
 
     python other_models/run.py --model adm_imagenet --seeds 0,1,2
-        -> $BRIDGE_ROOT/runs/other_models/<model>.json: {score: {'pairs': {set: [AUROC, FPR95]}, <group>: [mean AUROC, mean FPR95]}}
+        -> $PBTI_ROOT/runs/other_models/<model>.json: {score: {'pairs': {set: [AUROC, FPR95]}, <group>: [mean AUROC, mean FPR95]}}
     python other_models/run.py --model uvit --times 16 --kept 10000      -> <model>_x16.json
 
 --times: times the noise of the rule; --kept: that many of the training images.  --store: keeps the readings in
@@ -21,9 +21,9 @@ import numpy as np
 import torch
 from generators import GROUPS, MODELS, lists, load, tensor
 
-from unstable_bridge import data
-from unstable_bridge.network import Reading
-from unstable_bridge.score import Bank, auroc, fpr95
+from pbti import data
+from pbti.network import Reading
+from pbti.score import Bank, auroc, fpr95
 
 p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 p.add_argument("--model", required=True, choices=list(MODELS))

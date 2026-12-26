@@ -20,7 +20,7 @@ the images of a set, w0(k) that over the in-distribution test images.  For every
 import argparse
 
 from common import *
-from unstable_bridge.score import normalized
+from pbti.score import normalized
 
 GROUPS = 24
 

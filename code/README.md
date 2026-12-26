@@ -1,9 +1,9 @@
-# Unstable Bridge: code and results
+# PBTI: code and results
 
-Code of the paper "OOD Images Are Partly Broken Training Images": the detector, CFS as the closest prior detector, every experiment of the paper, the image lists, and the results behind the tables and figures.
+Code of the paper "OOD Images Are Partly Broken Training Images". PBTI is short for Partly Broken Training Images. Here are the detector, CFS as the closest prior detector, every experiment of the paper, the image lists, and the results behind the tables and figures.
 
 ```
-unstable_bridge/    the detector
+pbti/               the detector
   network.py          one pass of a frozen network -> positions and strengths of an image; the five breaks        (Section 3)
   score.py            signal axes, the bridge and p(x), widths, the three counts, the score S(x), AUROC, FPR95    (Sections 3.3, 4 and 5)
   models.py           the five generative models as denoisers D(y, sigma)
@@ -46,31 +46,31 @@ Larger means more in-distribution. There is no weight, no ridge, no number of ne
 
 ```python
 import torch
-from unstable_bridge import data
-from unstable_bridge.score import Bank
+from pbti import data
+from pbti.score import Bank
 
 device = torch.device("cuda")
 net = data.reader("edmc10", device)                                    # the CIFAR-10 model; compiled=True: faster, after a minute or two
 training = data.read(net, "cifar10_train", data.kept(50000), training=True)   # the training images, with their broken versions
 bank = Bank(training, device)
 scores = bank.score(data.read_images(net, images))                     # images: uint8 [n, 32, 32, 3]
-scores["Unstable Bridge"], -scores["-p"]                               # S(x), larger = more in-distribution;  p(x), 0 whole, 1 broken
+scores["PBTI"], -scores["-p"]                                          # S(x), larger = more in-distribution;  p(x), 0 whole, 1 broken
 ```
 
-For another network, pass a denoiser `den(y, sigma)`, the module that holds its blocks, two sample images and sigma to `unstable_bridge.network.Reader`. Its blocks are found by their names (`BLOCK_NAMES` in `network.py`).
+For another network, pass a denoiser `den(y, sigma)`, the module that holds its blocks, two sample images and sigma to `pbti.network.Reader`. Its blocks are found by their names (`BLOCK_NAMES` in `network.py`).
 
 ## Setup
 
 Python 3 with the packages of `requirements.txt` and a CUDA GPU. The paper used PyTorch 2.5.1 (CUDA 12.1) on an RTX 2080 Ti (11 GB), with fp16 autocast.
 
-Everything lives in one work folder, `$BRIDGE_ROOT` (default `~/bridge_work`):
+Everything lives in one work folder, `$PBTI_ROOT` (default `~/pbti_work`):
 
 ```
-$BRIDGE_ROOT/ckpt/       checkpoints, under the file names of configs/models.json
-$BRIDGE_ROOT/ext/        third-party code: edm, edm2, improved-diffusion; guided-diffusion, U-ViT for the other models
-$BRIDGE_ROOT/data/raw/   distributed files of the data sets
-$BRIDGE_ROOT/data/npy/   image arrays, written by data_prep/
-$BRIDGE_ROOT/runs/       what the scripts write
+$PBTI_ROOT/ckpt/         checkpoints, under the file names of configs/models.json
+$PBTI_ROOT/ext/          third-party code: edm, edm2, improved-diffusion; guided-diffusion, U-ViT for the other models
+$PBTI_ROOT/data/raw/     distributed files of the data sets
+$PBTI_ROOT/data/npy/     image arrays, written by data_prep/
+$PBTI_ROOT/runs/         what the scripts write
 ```
 
 Third-party code, cloned under these names: [edm](https://github.com/NVlabs/edm) (commit 008a4e5), [edm2](https://github.com/NVlabs/edm2) (4bf8162), [improved-diffusion](https://github.com/openai/improved-diffusion) (1bc7bbb), [guided-diffusion](https://github.com/openai/guided-diffusion) (22e0df8), [U-ViT](https://github.com/baofff/U-ViT).
@@ -120,12 +120,12 @@ for m in edmc10 l6svhn dpceleba in64 fmnist; do
   python prior_detectors/cfs.py --model $m --split evaluation
 done
 python scripts/evaluate.py --split evaluation --json main.json \
-  --also $BRIDGE_ROOT/runs/scores_cfs/evaluation=
+  --also $PBTI_ROOT/runs/scores_cfs/evaluation=
 ```
 
-`main.json` has AUROC, FPR95 and 95 % intervals of every pair, every data set and the mean of the five, for Unstable Bridge, its three terms (`far`, `way`, `broken`), p(x) itself (`-p`), the position alone, the width alone, Unstable Bridge with measured widths (`measured`), and CFS. The average is over the noise seeds 0, 1 and 2. The form of the method was fixed on the training images and the images of `development`; the images of `evaluation` were not used for it.
+`main.json` has AUROC, FPR95 and 95 % intervals of every pair, every data set and the mean of the five, for PBTI, its three terms (`far`, `way`, `broken`), p(x) itself (`-p`), the position alone, the width alone, PBTI with measured widths (`measured`), and CFS. The average is over the noise seeds 0, 1 and 2. The form of the method was fixed on the training images and the images of `development`; the images of `evaluation` were not used for it.
 
-With `--images 10000`, `cfs.py` keeps 10,000 training images in place of 50,000. CFS-kNN is slightly better so on ImageNet-64; `cfs_10000.json` has these values (`evaluate.py --split evaluation --models in64 --also $BRIDGE_ROOT/runs/scores_cfs/evaluation_10000= --json cfs_10000.json`).
+With `--images 10000`, `cfs.py` keeps 10,000 training images in place of 50,000. CFS-kNN is slightly better so on ImageNet-64; `cfs_10000.json` has these values (`evaluate.py --split evaluation --models in64 --also $PBTI_ROOT/runs/scores_cfs/evaluation_10000= --json cfs_10000.json`).
 
 `extract.py` compiles the blocks of the network (`torch.compile`), which takes a minute or two at its start and gives the same numbers up to rounding; `--plain` leaves it out.
 
@@ -160,11 +160,11 @@ With `--images 10000`, `cfs.py` keeps 10,000 training images in place of 50,000.
 
 Every script says at its top how it is called, what it needs and what it writes. The 20 pairs with sets that were not used while the method was made come from the main scripts with `--split unused_sets --models edmc10,l6svhn,dpceleba,in64` (`unused_sets.json`).
 
-`python results/collect.py` gathers what the scripts have written under `$BRIDGE_ROOT/runs` into the files of `results/`. `python results/tables.py` prints the tables of the paper from them; `python results/tables.py main rulers` prints some of them. The values of the eight slower detectors, for every pair, are in `results/comparison_500.json`.
+`python results/collect.py` gathers what the scripts have written under `$PBTI_ROOT/runs` into the files of `results/`. `python results/tables.py` prints the tables of the paper from them; `python results/tables.py main rulers` prints some of them. The values of the eight slower detectors, for every pair, are in `results/comparison_500.json`.
 
 ## Where the numbers come from
 
-Everything about Unstable Bridge in `results/`, and CFS and CFS-kNN in `main.json`, `cfs_10000.json`, `unused_sets.json`, `storage.json`, `processed.json`, `contamination.json` and `noise_x16.json`, was written by the scripts of this folder.
+Everything about PBTI in `results/`, and CFS and CFS-kNN in `main.json`, `cfs_10000.json`, `unused_sets.json`, `storage.json`, `processed.json`, `contamination.json` and `noise_x16.json`, was written by the scripts of this folder.
 
 Not from these scripts, but from those that they were rewritten from:
 

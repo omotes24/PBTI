@@ -1,6 +1,6 @@
 {
  "adm_imagenet": {
-  "Unstable Bridge": {
+  "PBTI": {
    "pairs": {
     "ninco": [
      78.8821,
@@ -266,7 +266,7 @@
   }
  },
  "adm_imagenet, 16 times the noise": {
-  "Unstable Bridge": {
+  "PBTI": {
    "pairs": {
     "ninco": [
      78.7261,
@@ -532,7 +532,7 @@
   }
  },
  "adm_lsun": {
-  "Unstable Bridge": {
+  "PBTI": {
    "pairs": {
     "classroom": [
      97.04222222222222,
@@ -814,7 +814,7 @@
   }
  },
  "adm_lsun, 16 times the noise": {
-  "Unstable Bridge": {
+  "PBTI": {
    "pairs": {
     "classroom": [
      96.03111111111112,
@@ -1040,7 +1040,7 @@
   }
  },
  "dit": {
-  "Unstable Bridge": {
+  "PBTI": {
    "pairs": {
     "ssb_hard": [
      71.0704,
@@ -1342,7 +1342,7 @@
   }
  },
  "dit, 16 times the noise": {
-  "Unstable Bridge": {
+  "PBTI": {
    "pairs": {
     "ssb_hard": [
      69.9698,
@@ -1596,7 +1596,7 @@
   }
  },
  "edm2_512": {
-  "Unstable Bridge": {
+  "PBTI": {
    "pairs": {
     "ssb_hard": [
      67.56345833333333,
@@ -1898,7 +1898,7 @@
   }
  },
  "edm2_512, 16 times the noise": {
-  "Unstable Bridge": {
+  "PBTI": {
    "pairs": {
     "ssb_hard": [
      61.946075,
@@ -2152,7 +2152,7 @@
   }
  },
  "flow_celeba": {
-  "Unstable Bridge": {
+  "PBTI": {
    "pairs": {
     "cifar10_test": [
      99.95456666666666,
@@ -2542,7 +2542,7 @@
   }
  },
  "flow_celeba, 16 times the noise": {
-  "Unstable Bridge": {
+  "PBTI": {
    "pairs": {
     "cifar10_test": [
      99.997375,
@@ -2852,7 +2852,7 @@
   }
  },
  "flow_cifar10": {
-  "Unstable Bridge": {
+  "PBTI": {
    "pairs": {
     "cifar100_test": [
      73.12149166666666,
@@ -3242,7 +3242,7 @@
   }
  },
  "flow_cifar10, 16 times the noise": {
-  "Unstable Bridge": {
+  "PBTI": {
    "pairs": {
     "cifar100_test": [
      79.94925,
@@ -3552,7 +3552,7 @@
   }
  },
  "flow_fashionmnist": {
-  "Unstable Bridge": {
+  "PBTI": {
    "pairs": {
     "g32_mnist_test": [
      99.95119166666666,
@@ -3762,7 +3762,7 @@
   }
  },
  "flow_fashionmnist, 16 times the noise": {
-  "Unstable Bridge": {
+  "PBTI": {
    "pairs": {
     "g32_mnist_test": [
      99.905925,
@@ -3932,7 +3932,7 @@
   }
  },
  "flow_svhn": {
-  "Unstable Bridge": {
+  "PBTI": {
    "pairs": {
     "cifar10_test": [
      99.79298333333332,
@@ -4322,7 +4322,7 @@
   }
  },
  "flow_svhn, 16 times the noise": {
-  "Unstable Bridge": {
+  "PBTI": {
    "pairs": {
     "cifar10_test": [
      99.8272,
@@ -4632,7 +4632,7 @@
   }
  },
  "uvit": {
-  "Unstable Bridge": {
+  "PBTI": {
    "pairs": {
     "cifar100_test": [
      75.96699166666666,
@@ -5022,7 +5022,7 @@
   }
  },
  "uvit, 16 times the noise": {
-  "Unstable Bridge": {
+  "PBTI": {
    "pairs": {
     "cifar100_test": [
      84.703525,
@@ -5332,7 +5332,7 @@
   }
  },
  "vae_celeba": {
-  "Unstable Bridge": {
+  "PBTI": {
    "pairs": {
     "cifar10_test": [
      99.12405833333334,
@@ -5682,7 +5682,7 @@
   }
  },
  "vae_cifar10": {
-  "Unstable Bridge": {
+  "PBTI": {
    "pairs": {
     "cifar100_test": [
      64.714975,
@@ -6032,7 +6032,7 @@
   }
  },
  "vae_fashionmnist": {
-  "Unstable Bridge": {
+  "PBTI": {
    "pairs": {
     "g32_mnist_test": [
      99.947625,
@@ -6222,7 +6222,7 @@
   }
  },
  "vae_svhn": {
-  "Unstable Bridge": {
+  "PBTI": {
    "pairs": {
     "cifar10_test": [
      87.58730833333333,

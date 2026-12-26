@@ -1,4 +1,4 @@
-"""Gathers what the scripts have written under $BRIDGE_ROOT/runs into the files of this folder.
+"""Gathers what the scripts have written under $PBTI_ROOT/runs into the files of this folder.
 
     python results/collect.py [folder]        default: this folder; files whose parts are not all there are left out
 """
@@ -9,8 +9,8 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
-from unstable_bridge.data import KEYS, ROOT
-from unstable_bridge.score import NAME
+from pbti.data import KEYS, ROOT
+from pbti.score import NAME
 
 X, OTHER = f"{ROOT}/runs/experiments", f"{ROOT}/runs/other_models"
 OUT = sys.argv[1] if len(sys.argv) > 1 else HERE
@@ -46,7 +46,7 @@ def storage():
 
 
 def other_models():
-    """Unstable Bridge and its terms from run.py, CFS from cfs.py, the bound of the VAE from vae_bound.py; '<model>, 16 times the noise'"""
+    """PBTI and its terms from run.py, CFS from cfs.py, the bound of the VAE from vae_bound.py; '<model>, 16 times the noise'"""
     out = {}
     for f in sorted(os.listdir(OTHER)):
         if f.endswith(".json") and "_cfs" not in f and "_bound" not in f:
@@ -92,7 +92,7 @@ for name, get in FILES.items():
     try:
         r = get()
     except FileNotFoundError as e:
-        print(f"{name}: missing {e.filename.replace(ROOT, '$BRIDGE_ROOT')}")
+        print(f"{name}: missing {e.filename.replace(ROOT, '$PBTI_ROOT')}")
         continue
     with open(f"{OUT}/{name}.json", "w") as f:
         json.dump(r, f, indent=1)

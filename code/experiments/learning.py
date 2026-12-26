@@ -11,10 +11,10 @@ breaks 'width T' and 'width S' (the two shuffles)
 import argparse
 
 from common import *
-from unstable_bridge.models import Denoiser, load
+from pbti.models import Denoiser, load
 
 p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-p.add_argument("--network", required=True, help="folder under $BRIDGE_ROOT/ckpt")
+p.add_argument("--network", required=True, help="folder under $PBTI_ROOT/ckpt")
 p.add_argument("--files", required=True)
 p.add_argument("--gpu", type=int, default=0)
 a = p.parse_args()

@@ -6,4 +6,4 @@ The per-image statistics of the slower detectors of Table 2, as they were comput
 | `complexity.py` | length of the PNG and of the JPEG2000 file | IC |
 | `baselines.py` | six statistics of a deterministic 10-step encoding; the equivariance residual of the score; eigenvalues of the posterior covariance | DiffPath, GEPC, EigenScore |
 
-`dgcore.py` loads the networks and the images for them (`$BRIDGE_ROOT/ckpt`, `$BRIDGE_ROOT/data/npy`, `$BRIDGE_ROOT/ext`). The Gaussian mixtures that turn the statistics into scores, and the MSMA-type detector, are not included. AUROC and FPR95 of every pair and every detector: `../../results/comparison_500.json`.
+`dgcore.py` loads the networks and the images for them (`$PBTI_ROOT/ckpt`, `$PBTI_ROOT/data/npy`, `$PBTI_ROOT/ext`). The Gaussian mixtures that turn the statistics into scores, and the MSMA-type detector, are not included. AUROC and FPR95 of every pair and every detector: `../../results/comparison_500.json`.

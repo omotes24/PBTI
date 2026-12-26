@@ -1,6 +1,6 @@
 {
  "edmc10": {
-  "Unstable Bridge": {
+  "PBTI": {
    "mean": 97.82811151895697,
    "without textures": 97.11718184361061,
    "pairs": {
@@ -380,7 +380,7 @@
   }
  },
  "dpceleba": {
-  "Unstable Bridge": {
+  "PBTI": {
    "mean": 94.84377103973547,
    "without textures": 93.71386126538233,
    "pairs": {

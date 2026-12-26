@@ -1,8 +1,8 @@
 """Configurations, image arrays and image lists.
 
-$BRIDGE_ROOT/data/npy/<name>.npy  images, uint8, [N, H, W, 3] or [N, H, W]  (data_prep/)
-$BRIDGE_ROOT/ckpt/                checkpoints, under the file names of configs/models.json
-$BRIDGE_ROOT/runs/                what the scripts write
+$PBTI_ROOT/data/npy/<name>.npy  images, uint8, [N, H, W, 3] or [N, H, W]  (data_prep/)
+$PBTI_ROOT/ckpt/                checkpoints, under the file names of configs/models.json
+$PBTI_ROOT/runs/                what the scripts write
 splits/<split>/<key>.json       image lists: rows [set, array, indices, transform]; the first row is the in-distribution set
 """
 

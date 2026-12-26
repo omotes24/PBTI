@@ -2,19 +2,19 @@
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="assets/bridge-still.webp">
     <source media="(max-width: 500px)" srcset="assets/bridge-phone.webp">
-    <img src="assets/bridge.webp" width="100%" alt="Unstable Bridge。夕暮れの吊り橋に、ヒマワリ、犬、数字、格子の画像が吊られて揺れている。左の塔には学習画像の馬、右の塔には並びを壊した馬が掛かっている。水面には、見慣れない画像の代わりに、途中まで壊れた馬が映っている。">
+    <img src="assets/bridge.webp" width="100%" alt="PBTI: Partly Broken Training Images。夕暮れの吊り橋に、ヒマワリ、犬、数字、格子の画像が吊られて揺れている。左の塔には学習画像の馬、右の塔には並びを壊した馬が掛かっている。水面には、見慣れない画像の代わりに、途中まで壊れた馬が映っている。">
   </picture>
 </p>
 
 <h3 align="center">OOD Images Are Partly Broken Training Images</h3>
 
 <p align="center">
-  <a href="paper/UnstableBridge_JA.pdf"><b>論文（PDF）</b></a>&emsp;&ensp;<a href="paper/ja"><b>LaTeX</b></a>&emsp;&ensp;<a href="code"><b>コード</b></a>&emsp;&ensp;<a href="code/results"><b>結果の数値</b></a>
+  <a href="paper/PBTI_JA.pdf"><b>論文（PDF）</b></a>&emsp;&ensp;<a href="paper/ja"><b>LaTeX</b></a>&emsp;&ensp;<a href="code"><b>コード</b></a>&emsp;&ensp;<a href="code/results"><b>結果の数値</b></a>
 </p>
 
 橋に吊られているのは、CIFAR-10で学習した生成モデルにとって、見慣れない画像です。水面に映っているのは、それと同じだけ壊した学習画像です。吊った位置は、画像の集合ごとに測った壊れ具合で、左の塔が0（学習画像）、右の塔が1（並びを壊した学習画像）です。
 
-見慣れない画像は、生成モデルの中では、**途中まで壊れた学習画像**として見えています。この論文は、そのことを5つの拡散モデルと分布外の38組で確かめ、壊れ具合を測って、分布外の画像を見分けます。平均AUROCは97.6%で、先行研究の最良は87.7%です。判定は1枚0.37ミリ秒で、重みも、手で決める係数もありません。
+見慣れない画像は、生成モデルの中では、**途中まで壊れた学習画像**（Partly Broken Training Images）として見えています。PBTIは、その壊れ具合を測って、分布外の画像を見分ける手法です。5つの拡散モデルと分布外の38組で、平均AUROCは97.6%、先行研究の最良は87.7%です。判定は1枚0.37ミリ秒で、重みも、手で決める係数もありません。
 
 ## 見慣れない画像は、橋の途中にいる
 
@@ -56,7 +56,7 @@ $`b(x)`$は、壊れ始めを最も鋭くとらえる検定でもあります（
 
 ## 学習画像を3回数えて、見分ける
 
-判定する画像と同じくらい珍しい学習画像が何枚あるかを、3通りに数えて、対数を足します。
+PBTIは、判定する画像と同じくらい珍しい学習画像が何枚あるかを、3通りに数えて、対数を足します。
 
 <p align="center">
   <picture>
@@ -82,7 +82,7 @@ $`b(x)`$は、壊れ始めを最も鋭くとらえる検定でもあります（
 | EigenScore | 72.8 | 86.3 | 87.4 | 45.2 | 93.8 | 77.1 | 64.1 | 438 |
 | CFS | 74.4 | 90.0 | 99.5 | 66.3 | 97.3 | 85.5 | 45.4 | 0.51 |
 | CFS‑kNN | 85.4 | 92.6 | 99.8 | 60.9 | 99.8 | 87.7 | 37.5 | 0.54 |
-| **Unstable Bridge** | **96.9** | 99.6 | **100.0** | **91.5** | **100.0** | **97.6** | **11.0** | **0.37** |
+| **PBTI** | **96.9** | 99.6 | **100.0** | **91.5** | **100.0** | **97.6** | **11.0** | **0.37** |
 
 左の5列は、分布内のデータセットごとのAUROCです。数値は%で、太字は列の中で最もよい値です。手法の形は、評価と同じデータセットの別の画像で決めました。評価の画像は使っていません。
 
@@ -96,8 +96,8 @@ $`b(x)`$は、壊れ始めを最も鋭くとらえる検定でもあります（
 <br>
 
 - 分布内のデータセットごとに、その学習画像だけで学習した拡散モデルを使い、ほかのデータセットの自然画像38組を分布外とします。
-- CFSから下は、各集合2000枚で、乱数の種3つの平均です。Unstable Bridgeの平均AUROCの95%信頼区間は、97.51〜97.66です。
-- NLLからEigenScoreまでは、各集合500枚です。同じ500枚で、Unstable Bridgeの平均AUROCは97.7%です。
+- CFSから下は、各集合2000枚で、乱数の種3つの平均です。PBTIの平均AUROCの95%信頼区間は、97.51〜97.66です。
+- NLLからEigenScoreまでは、各集合500枚です。同じ500枚で、PBTIの平均AUROCは97.7%です。
 - 時間は、RTX 2080 Tiで画像1枚を判定する時間の、5つのモデルの平均です。CFSから下は半精度、ほかは単精度で測りました。
 
 </details>
@@ -110,7 +110,7 @@ $`b(x)`$は、壊れ始めを最も鋭くとらえる検定でもあります（
 式も定数も変えずに、ほかの生成モデルにも当てはめました（平均AUROC、%）。
 
 <table>
-<tr><th align="left" nowrap>モデル</th><th align="left" nowrap>分布内</th><th align="left" nowrap>分布外</th><th align="right" nowrap>CFS</th><th align="right" nowrap>CFS‑kNN</th><th align="right" nowrap>Unstable Bridge</th></tr>
+<tr><th align="left" nowrap>モデル</th><th align="left" nowrap>分布内</th><th align="left" nowrap>分布外</th><th align="right" nowrap>CFS</th><th align="right" nowrap>CFS‑kNN</th><th align="right" nowrap>PBTI</th></tr>
 <tr><td nowrap>ADM（256）</td><td nowrap>ImageNet</td><td nowrap>4集合</td><td align="right">75.3</td><td align="right">63.6</td><td align="right"><b>86.6</b></td></tr>
 <tr><td nowrap>ADM（256）</td><td nowrap>LSUNの寝室</td><td nowrap>ほかの部屋</td><td align="right">60.4</td><td align="right">56.0</td><td align="right"><b>84.4</b></td></tr>
 <tr><td nowrap rowspan="2">EDM2‑XS（512）</td><td nowrap rowspan="2">ImageNet</td><td nowrap>近い</td><td align="right">65.4</td><td align="right">64.1</td><td align="right"><b>74.9</b></td></tr>
@@ -137,7 +137,7 @@ $`p`$は、集合の広がりだけから、検知器を使わずに測った数
   <picture>
     <source media="(max-width: 500px)" srcset="assets/place-phone.svg">
     <source media="(prefers-color-scheme: dark)" srcset="assets/place-dark.svg">
-    <img src="assets/place-light.svg" width="100%" alt="横軸が橋の上の位置、縦軸がAUROCの散布図。左がUnstable Bridge、右がCFS-kNNで、どちらも位置が大きいほどAUROCが高い。">
+    <img src="assets/place-light.svg" width="100%" alt="横軸が橋の上の位置、縦軸がAUROCの散布図。左がPBTI、右がCFS-kNNで、どちらも位置が大きいほどAUROCが高い。">
   </picture>
 </p>
 
@@ -184,8 +184,8 @@ $`p`$は、集合の広がりだけから、検知器を使わずに測った数
 
 ```python
 import torch
-from unstable_bridge import data
-from unstable_bridge.score import Bank
+from pbti import data
+from pbti.score import Bank
 
 device = torch.device("cuda")
 net = data.reader("edmc10", device)                    # CIFAR-10のモデル
@@ -196,7 +196,7 @@ bank = Bank(training, device)
 
 # images: uint8 [n, 32, 32, 3]
 scores = bank.score(data.read_images(net, images))
-scores["Unstable Bridge"]                              # S(x)。大きいほど分布内らしい
+scores["PBTI"]                                         # S(x)。大きいほど分布内らしい
 -scores["-p"]                                          # 壊れ具合p(x)。0は学習画像、1は壊した学習画像
 ```
 
@@ -204,8 +204,6 @@ scores["Unstable Bridge"]                              # S(x)。大きいほど�
 
 ## ファイルの構成
 
-- [`paper`](paper)：論文の[PDF](paper/UnstableBridge_JA.pdf)（本文8ページ、参考文献、付録）と、[LaTeXソース](paper/ja)
-- [`code`](code)：Unstable Bridge、CFS、すべての実験、画像の一覧、[結果の数値](code/results)
+- [`paper`](paper)：論文の[PDF](paper/PBTI_JA.pdf)（本文8ページ、参考文献、付録）と、[LaTeXソース](paper/ja)
+- [`code`](code)：PBTI、CFS、すべての実験、画像の一覧、[結果の数値](code/results)
 - [`assets`](assets)：このページの図
-
-名前は、SASUKEの第2ステージの障害物「アンステーブルブリッジ」からとりました。

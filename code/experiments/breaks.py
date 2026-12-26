@@ -1,6 +1,6 @@
 """Other ways of breaking an image (a table of the appendix).
 
-    python experiments/breaks.py --model edmc10      -> breaks/<model>.json: {break: {'far' | 'way' | '-p' | 'Unstable Bridge' | 'width': [mean AUROC, mean FPR95],
+    python experiments/breaks.py --model edmc10      -> breaks/<model>.json: {break: {'far' | 'way' | '-p' | 'PBTI' | 'width': [mean AUROC, mean FPR95],
                                                           'relative length': r}}
     python experiments/breaks.py --summary           the means over the five models, and the rank correlation of 'far' with r
 

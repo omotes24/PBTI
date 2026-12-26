@@ -655,7 +655,7 @@
    ]
   }
  },
- "Unstable Bridge": {
+ "PBTI": {
   "edmc10": {
    "cifar100_test": [
     77.76865833333333,
@@ -819,7 +819,7 @@
    ]
   }
  },
- "Unstable Bridge, all": {
+ "PBTI, all": {
   "edmc10": {
    "cifar100_test": [
     86.08986666666665,
