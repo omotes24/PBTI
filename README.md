@@ -1,125 +1,185 @@
-<h1 align="center">Unstable Bridge</h1>
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/bridge-still.webp">
+    <source media="(max-width: 500px)" srcset="assets/bridge-phone.webp">
+    <img src="assets/bridge.webp" width="100%" alt="Unstable Bridge。夕暮れの吊り橋に、ヒマワリ、犬、数字、格子の画像が吊られて揺れている。左の塔には学習画像の馬、右の塔には並びを壊した馬が掛かっている。水面には、見慣れない画像の代わりに、途中まで壊れた馬が映っている。">
+  </picture>
+</p>
 
 <h3 align="center">OOD Images Are Partly Broken Training Images</h3>
 
 <p align="center">
-  <a href="paper/UnstableBridge_JA.pdf"><b>論文(PDF)</b></a>&emsp;·&emsp;<a href="paper/ja"><b>LaTeX ソース</b></a>&emsp;·&emsp;<a href="code"><b>コード</b></a>
+  <a href="paper/UnstableBridge_JA.pdf"><b>論文（PDF）</b></a>&emsp;&ensp;<a href="paper/ja"><b>LaTeX</b></a>&emsp;&ensp;<a href="code"><b>コード</b></a>&emsp;&ensp;<a href="code/results"><b>結果の数値</b></a>
 </p>
 
-<table align="center">
-  <tr>
-    <td align="center"><b>97.59%</b><br><sub>平均 AUROC</sub></td>
-    <td align="center"><b>11.0%</b><br><sub>FPR95</sub></td>
-    <td align="center"><b>0.37 ms</b><br><sub>画像1枚の判定(平均、RTX 2080 Ti)</sub></td>
-    <td align="center"><b>0個</b><br><sub>重みや、手で決める係数</sub></td>
-  </tr>
-</table>
+橋に吊られているのは、CIFAR-10で学習した生成モデルにとって、見慣れない画像です。水面に映っているのは、それと同じだけ壊した学習画像です。吊った位置は、画像の集合ごとに測った壊れ具合で、左の塔が0（学習画像）、右の塔が1（並びを壊した学習画像）です。
+
+見慣れない画像は、生成モデルの中では、**途中まで壊れた学習画像**として見えています。この論文は、そのことを5つの拡散モデルと分布外の38組で確かめ、壊れ具合を測って、分布外の画像を見分けます。平均AUROCは97.6%で、先行研究の最良は87.7%です。判定は1枚0.37ミリ秒で、重みも、手で決める係数もありません。
+
+## 見慣れない画像は、橋の途中にいる
+
+学習画像の並びを壊す（縦と横を入れ替える、場所を並べ替えるなど）と、生成モデルの反応の広がりは、方向ごとに決まった倍率$`\lambda_k`$で変わります。見慣れない画像を**壊さずに**入れると、反応は同じ方向に、ほぼ$`\lambda_k^{\,p}`$倍だけ広がっていました（決定係数の中央値は0.85）。$`p`$は集合ごとに決まる1つの数で、38組すべてで0と1の間（0.13〜0.76）にあります。
 
 <p align="center">
-  <img src="assets/fig1_teaser.png" width="100%" alt="見慣れない画像は、橋の途中にいる">
+  <picture>
+    <source media="(max-width: 500px)" srcset="assets/law-phone.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/law-dark.svg">
+    <img src="assets/law-light.svg" width="100%" alt="左は、両対数のグラフ。見慣れない集合の広がりは、学習画像の水平な線と、壊した学習画像の傾き1の線の間で、直線になる。右は、5つのモデルの橋。38組すべてが、学習画像の塔と、壊した学習画像の塔の間に吊られている。">
+  </picture>
 </p>
 
-## 見慣れない画像は、途中まで壊れた学習画像として見えている
+壊す前と後の学習画像を両岸とする橋を考えると、見慣れない画像は、どれもその途中にいます。この橋は、共分散行列の空間で、両岸を結ぶ最短の道です。
 
-学習画像の並びを壊すと(縦と横を入れ替える、場所を並べ替える)、生成モデルの反応の広がりは、方向ごとに決まった倍率 $`\lambda_k`$ で変わります。ある方向では数倍に増え、別の方向では数十分の1に減ります。
+## 画像1枚の壊れ具合を測る
 
-見慣れない画像を、**壊さずに**入れると、その反応は、同じ方向に、ほぼ $`\lambda_k^{\,p}`$ 倍だけ広がっています。$`p`$ は集合ごとに決まる1つの数で、壊していない学習画像では0、壊した学習画像では1です。5つの拡散モデルと分布外の38組で、$`p`$ はすべて0と1の間(0.13〜0.76)にありました。直線を当てはめたときの決定係数は、中央値で0.85です。
+壊す量をこちらで決めて、測れているかを確かめました。場所を入れ替えた小片が多いほど、1枚ずつ測った壊れ具合$`p(x)`$は大きくなります。
 
 <p align="center">
-  <img src="assets/fig2_law.png" width="100%" alt="両対数のグラフで、分布外の集合の広がりは直線になる">
+  <picture>
+    <source media="(max-width: 500px)" srcset="assets/dose-phone.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/dose-dark.svg">
+    <img src="assets/dose-light.svg" width="100%" alt="横に9枚の馬の画像が並び、右へ行くほど多くの小片が入れ替わっている。その上の折れ線は、測った壊れ具合が0の近くから0.86まで増えることを示す。">
+  </picture>
 </p>
-<sub>横軸は、学習画像の並びを壊したときに、その方向の広がりが何倍になるか。縦軸は、壊していない分布外の集合(赤)の広がりが、分布内の何倍か。傾きが p。紺は、壊した学習画像(傾き1)。</sub>
 
-壊していない学習画像と、壊した学習画像を両岸とする橋を考えると、見慣れない画像は、どれも橋の途中にいます。この橋は、共分散行列の空間で両岸を結ぶ最短の道です。
-
-## 画像1枚の壊れ具合
-
-学習画像の共分散が $`\mathbf{S}`$、壊した学習画像の共分散が $`\mathbf{C}`$ のとき、橋の向きは
+$`p(x)`$は、モデルを1回通したときの反応$`x`$から、閉じた式で決まります。学習画像の共分散を$`\mathbf{S}`$、壊した学習画像の共分散を$`\mathbf{C}`$とすると、次の$`b(x)`$が、橋の上の位置$`p(x)`$と1対1に対応します。
 
 ```math
-\mathbf{S}^{-1/2}\,\mathbf{C}\,\mathbf{S}^{-1/2}=\exp\mathbf{H}
+\begin{aligned}
+b(x)&=\frac{y^{\top}\mathbf{H}\,y}{|y|^{2}}\\
+y&=\mathbf{S}^{-1/2}x\\
+\exp\mathbf{H}&=\mathbf{S}^{-1/2}\,\mathbf{C}\,\mathbf{S}^{-1/2}
+\end{aligned}
 ```
 
-で決まり、画像1枚が橋のどこにいるかは、1回の順伝播の反応 $`x`$ から、閉じた式で読み取れます。
+$`b(x)`$は、壊れ始めを最も鋭くとらえる検定でもあります（論文の命題1）。
 
-```math
-b(x)=\frac{y^{\top}\mathbf{H}\,y}{|y|^{2}},\qquad y=\mathbf{S}^{-1/2}x
-```
+## 学習画像を3回数えて、見分ける
 
-$`b(x)`$ は橋の上の位置 $`p(x)`$ と1対1に対応し、壊れ始めを最も鋭くとらえる検定になります(論文の命題1)。分布内の画像の小片を、決めた割合だけ入れ替えていくと、$`p(x)`$ は0の近くから増えていきます。
+判定する画像と同じくらい珍しい学習画像が何枚あるかを、3通りに数えて、対数を足します。
 
 <p align="center">
-  <img src="assets/fig3_dose.png" width="100%" alt="入れ替えた小片の割合と、壊れ具合">
+  <picture>
+    <source media="(max-width: 500px)" srcset="assets/three-phone.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/three-dark.svg">
+    <img src="assets/three-light.svg" width="100%" alt="スコアS(x)は、近くにいる枚数の対数、壊れた側に同じだけ寄った枚数の対数、同じだけ壊れた枚数の対数の和。">
+  </picture>
 </p>
 
-## 分布外検知: 学習画像を3回数える
+3つとも学習画像の枚数なので、重みを決める必要がありません。分布外の画像は一度も使わず、判定する画像は、壊さずに1回だけ通します。
 
-判定する画像と同じくらい珍しい学習画像が何枚あるかを、3通りに数え、対数を足します。
+## 結果
 
-```math
-S(x)=\log(\text{近くにいる枚数})+\log(\text{壊れた側に同じだけ寄った枚数})+\log(\text{同じだけ壊れた枚数})
-```
+| 手法 | CIFAR<br>‑10 | SVHN | CelebA | ImageNet<br>‑64 | Fashion<br>MNIST | 平均↑ | FPR95↓ | ミリ秒↓ |
+|:--|--:|--:|--:|--:|--:|--:|--:|--:|
+| NLL（尤度） | 57.4 | 99.3 | 80.9 | 54.6 | 32.8 | 65.0 | 62.2 | 1006 |
+| IC（PNG） | 72.7 | 91.6 | 86.5 | 48.9 | 86.3 | 77.2 | 62.5 | 1007 |
+| IC（JPEG2000） | 71.4 | 72.8 | 80.9 | 47.2 | 38.4 | 62.1 | 75.5 | 1008 |
+| TT | 62.1 | 99.0 | 84.6 | 59.8 | 62.1 | 73.5 | 60.8 | 1006 |
+| MSMA型 | 64.5 | 99.3 | 99.3 | 65.1 | 96.6 | 85.0 | 39.7 | 56 |
+| DiffPath | 72.4 | **99.8** | 99.8 | 55.5 | 80.6 | 81.6 | 47.4 | 28 |
+| GEPC | 49.9 | 92.0 | 99.0 | 52.0 | 83.9 | 75.4 | 62.4 | 34 |
+| EigenScore | 72.8 | 86.3 | 87.4 | 45.2 | 93.8 | 77.1 | 64.1 | 438 |
+| CFS | 74.4 | 90.0 | 99.5 | 66.3 | 97.3 | 85.5 | 45.4 | 0.51 |
+| CFS‑kNN | 85.4 | 92.6 | 99.8 | 60.9 | 99.8 | 87.7 | 37.5 | 0.54 |
+| **Unstable Bridge** | **96.9** | 99.6 | **100.0** | **91.5** | **100.0** | **97.6** | **11.0** | **0.37** |
 
-3つとも学習画像の枚数なので、重みを決める必要はありません。必要な量はすべて、学習画像と、それを壊した画像から閉じた式で求まります。分布外の画像は使いません。判定する画像は壊さず、1回だけ通します。
+左の5列は、分布内のデータセットごとのAUROCです。数値は%で、太字は列の中で最もよい値です。手法の形は、評価と同じデータセットの別の画像で決めました。評価の画像は使っていません。
 
-| 手法 | CIFAR‑10 | SVHN | CelebA | ImageNet‑64 | FashionMNIST | 平均 | FPR95↓ | 時間(ms) |
-|:--|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| CFS | 74.4 | 90.0 | 99.5 | 66.3 | 97.3 | 85.51 | 45.4 | 0.51 |
-| CFS‑kNN | 85.4 | 92.6 | 99.8 | 60.9 | 99.8 | 87.71 | 37.5 | 0.54 |
-| 近い枚数だけ | 95.9 | 99.0 | 100.0 | 91.1 | 99.9 | 97.19 | 13.2 |  |
-| 寄った枚数だけ | 94.3 | 96.8 | 100.0 | 73.0 | 99.8 | 92.77 | 24.3 |  |
-| 壊れた枚数だけ | 96.3 | 97.4 | 100.0 | 85.0 | 100.0 | 95.73 | 18.8 |  |
-| **Unstable Bridge** | **96.9** | **99.6** | **100.0** | **91.5** | **100.0** | **97.59** | **11.0** | **0.37** |
+- 手法を決めるときに使わなかった分布外の集合との20組では、91.8%に下がります。それでも、CFS-kNNの86.5%を上回ります。
+- 検知器がもつ学習画像に、評価する分布外の集合の別の画像が10%混ざっても、97.5%から92.5%までしか下がりません（CFS-kNNは87.0%から56.9%）。
+- 壊れ具合だけでも95.7%です。この項に要るのは2つの共分散行列だけで、学習画像は1枚ももたなくてかまいません。
 
-<sub>AUROC(%)。分布内データセットごとに、その学習画像だけで学習した拡散モデルを使います。分布外は、ほかのデータセットの自然画像38組です。手法の形は別の画像で決め、評価の画像は使っていません(各集合2000枚、乱数の種3つの平均、95%信頼区間は97.51〜97.66)。時間は、どの手法も同じように最適化して測った、画像1枚あたりの5つのモデルの平均です。</sub>
+<details>
+<summary><b>評価の条件</b></summary>
 
-- 壊れ具合だけでも95.7%で、どの先行手法よりも高くなります。この項に要るのは2つの共分散行列だけで、学習画像は1枚ももたなくてかまいません。
-- 1枚に10回以上ネットワークを評価する8つの先行手法(NLL、IC の2通り、TT、MSMA、DiffPath、GEPC、EigenScore)の最良は85.0%です。同じ画像(各集合500枚)で、Unstable Bridge は97.7%です。
-- 手法の形を決めるときに一度も使っていない分布外の集合との20組では、Unstable Bridge は91.8%、CFS‑kNN は86.5%です。
-- 検知器がもつ学習画像に、評価する分布外の集合の別の画像が10%混ざっても、97.5%から92.5%までしか下がりません。CFS‑kNN は87.0%から56.9%に下がります。
+<br>
 
-式も定数も変えずに、ほかの生成モデルにも当てはめました(平均 AUROC、%)。
+- 分布内のデータセットごとに、その学習画像だけで学習した拡散モデルを使い、ほかのデータセットの自然画像38組を分布外とします。
+- CFSから下は、各集合2000枚で、乱数の種3つの平均です。Unstable Bridgeの平均AUROCの95%信頼区間は、97.51〜97.66です。
+- NLLからEigenScoreまでは、各集合500枚です。同じ500枚で、Unstable Bridgeの平均AUROCは97.7%です。
+- 時間は、RTX 2080 Tiで画像1枚を判定する時間の、5つのモデルの平均です。CFSから下は半精度、ほかは単精度で測りました。
 
-| モデル | 分布内 | 分布外 | CFS | CFS‑kNN | 位置だけ | Unstable Bridge |
-|:--|:--|:--|:-:|:-:|:-:|:-:|
-| ADM(256) | ImageNet | 4集合 | 75.3 | 63.6 | 78.7 | **86.6** |
-| ADM(256) | LSUN 寝室 | ほかの部屋 | 60.4 | 56.0 | 75.0 | **84.4** |
-| EDM2‑XS(512) | ImageNet | 近い | 65.4 | 64.1 | 69.7 | **74.9** |
-|  |  | 遠い | 73.4 | 68.0 | 87.1 | **93.0** |
-| DiT‑XL/2(256) | ImageNet | 近い | 63.1 | 60.4 | 68.1 | **74.5** |
-|  |  | 遠い | 69.8 | 61.6 | 75.5 | **85.8** |
-| U‑ViT‑S/2 | CIFAR‑10 | 9集合 | 64.7 | 76.7 | 80.2 | **86.4** |
-| フローマッチング | 4つの平均 | 自然画像 | 87.1 | 93.3 | 92.1 | **94.4** |
-| VAE | 4つの平均 | 自然画像 | 81.5 | – | 85.7 | **88.9** |
+</details>
 
-<sub>近い: SSB‑hard と NINCO。遠い: iNaturalist、Textures、OpenImage‑O。4集合: NINCO と遠い3つ。VAE の CFS の列は、尤度の下界の値です。</sub>
+<details>
+<summary><b>ほかの生成モデルでの結果</b></summary>
 
-## 橋の上の位置が、見分けやすさを決める
+<br>
 
-法則の $`p`$ は、集合の広がりだけから、検知器を使わずに測った数です。それでも、どの集合が見分けやすいかは、$`p`$ でおおよそ決まります。$`p`$ と AUROC の順位相関は、38組で0.84、ほかの生成モデルを加えた129組で0.88です。壊した画像を使わない CFS‑kNN の AUROC とも、0.79の順位相関があります。
+式も定数も変えずに、ほかの生成モデルにも当てはめました（平均AUROC、%）。
+
+| モデル | 分布内 | 分布外 | CFS | CFS‑kNN | Unstable Bridge |
+|:--|:--|:--|--:|--:|--:|
+| ADM（256） | ImageNet | 4集合 | 75.3 | 63.6 | **86.6** |
+| ADM（256） | LSUNの寝室 | ほかの部屋 | 60.4 | 56.0 | **84.4** |
+| EDM2‑XS（512） | ImageNet | 近い | 65.4 | 64.1 | **74.9** |
+|  |  | 遠い | 73.4 | 68.0 | **93.0** |
+| DiT‑XL/2（256） | ImageNet | 近い | 63.1 | 60.4 | **74.5** |
+|  |  | 遠い | 69.8 | 61.6 | **85.8** |
+| U‑ViT‑S/2 | CIFAR‑10 | 9集合 | 64.7 | 76.7 | **86.4** |
+| フローマッチング | 4つの平均 | 自然画像 | 87.1 | 93.3 | **94.4** |
+| VAE | 4つの平均 | 自然画像 | 81.5 | – | **88.9** |
+
+近い：SSB-hardとNINCO。遠い：iNaturalist、Textures、OpenImage-O。4集合：NINCOと遠い3つ。VAEのCFSの列は、尤度の下界を使った値です。
+
+</details>
+
+<details>
+<summary><b>橋の上の位置が、見分けやすさを決める</b></summary>
+
+<br>
+
+$`p`$は、集合の広がりだけから、検知器を使わずに測った数です。それでも、どの集合が見分けやすいかは、$`p`$でおおよそ決まります。$`p`$とAUROCの順位相関は、38組で0.84、ほかの生成モデルを加えた129組で0.88です。壊した画像を使わないCFS-kNNのAUROCとも、38組で0.79の順位相関があります。
 
 <p align="center">
-  <img src="assets/fig9_place.png" width="66%" alt="橋の上の位置と、AUROC">
+  <picture>
+    <source media="(max-width: 500px)" srcset="assets/place-phone.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/place-dark.svg">
+    <img src="assets/place-light.svg" width="100%" alt="横軸が橋の上の位置、縦軸がAUROCの散布図。左がUnstable Bridge、右がCFS-kNNで、どちらも位置が大きいほどAUROCが高い。">
+  </picture>
 </p>
+
+</details>
 
 ## 壊れ具合は、何を表すか
 
-- **見慣れたものに似た画像ほど、壊れていない。** CIFAR‑10 のモデルに CIFAR‑100 の画像を入れると、最も壊れていないのは、小型トラック、バス、キツネ、オオカミ、ウシで、最も壊れているのは、洋服だんす、キーボード、雲、森、カエデの木です。
-- **差は、学習した並びから生まれる。** 壊れ具合だけの AUROC は、学習の前は57.9%で、学習とともに87.0%まで上がります。小片を並べ替えた画像で学習したモデルでは、66.3%にとどまります。
-- **橋の行き先は、壊し方で変わる。** 向こう岸を、JPEG で保存し直した学習画像に替えると、JPEG で配られている Places365 は、その橋の0.80の地点に現れ、大きいファイルから縮めた iNaturalist は、ほとんど動きません(−0.03)。
+見慣れたものに似た画像ほど、壊れていません。CIFAR-10のモデルにCIFAR-100の画像を入れて、クラスごとの壊れ具合の中央値を並べると、両端は次の4つずつになります。
 
 <p align="center">
-  <img src="assets/fig6_shore.png" width="62%" alt="並びの橋と、JPEG の橋">
+  <picture>
+    <source media="(max-width: 500px)" srcset="assets/classes-phone.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/classes-dark.svg">
+    <img src="assets/classes-light.svg" width="100%" alt="最も壊れていない4クラスは、小型トラック0.00、バス0.11、キツネ0.11、オオカミ0.14。最も壊れている4クラスは、森0.48、雲0.49、キーボード0.53、洋服だんす0.55。">
+  </picture>
 </p>
+
+この差は、学習した並びから生まれます。壊れ具合だけのAUROCは、学習の前は57.9%で、学習とともに87.0%まで上がります。小片を並べ替えた画像で学習したモデルでは、66.3%にとどまります。
+
+<details>
+<summary><b>壊し方を変えると、橋の行き先も変わる</b></summary>
+
+<br>
+
+向こう岸を、JPEGで保存し直した学習画像に替えると、JPEGで配られているPlaces365は、その橋の0.80の地点に現れます。大きいファイルから縮めたiNaturalistは、ほとんど動きません（−0.03）。
+
+<p align="center">
+  <picture>
+    <source media="(max-width: 500px)" srcset="assets/shore-phone.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/shore-dark.svg">
+    <img src="assets/shore-light.svg" width="100%" alt="左は並びを壊した岸への橋で、Places365は0.28、iNaturalistは0.39。右はJPEGで保存し直した岸への橋で、Places365は0.80、iNaturalistは−0.03。">
+  </picture>
+</p>
+
+</details>
 
 ## 限界
 
-- 分布内の画像を見慣れたモデルが要ります。CelebA のモデルで CIFAR‑10 を分布内にすると、分布外の CelebA の画像のほうが見慣れたものなので、壊れ具合だけの AUROC は46.6%になります。
-- 見慣れたものによく似た画像(CIFAR‑10 に対する CIFAR‑100 の小型トラック、ImageNet に対する SSB‑hard)は、見分けにくいままです。
-- 加えるノイズが小さいので、画像の縮め方や保存の仕方の違いにも反応します。ImageNet‑64 では、保存の跡のない4集合に限ると90.0%です。
-- 手法の形を決めるときに使わなかった分布外の集合では、値が下がります(20組で91.8%)。
+- 見慣れたものによく似た画像は、見分けにくいままです。CIFAR-10に対するCIFAR-100の小型トラックや、ImageNetに対するSSB-hardがそうです。
+- 分布内の画像を見慣れたモデルが要ります。CelebAのモデルでCIFAR-10を分布内にすると、分布外のCelebAのほうが見慣れたものなので、壊れ具合だけのAUROCは46.6%になります。
+- 加えるノイズが小さいので、画像の縮め方や保存の仕方の違いにも反応します。ImageNet-64では、保存の跡のない4集合に限ると90.0%です。
 
-## コード
+## 使い方
 
 ```python
 import torch
@@ -127,23 +187,24 @@ from unstable_bridge import data
 from unstable_bridge.score import Bank
 
 device = torch.device("cuda")
-net = data.reader("edmc10", device)                                            # CIFAR-10 のモデル
-training = data.read(net, "cifar10_train", data.kept(50000), training=True)    # 学習画像と, その並びを壊した版
+net = data.reader("edmc10", device)                    # CIFAR-10のモデル
+
+# 学習画像と、その並びを壊した版を読む
+training = data.read(net, "cifar10_train", data.kept(50000), training=True)
 bank = Bank(training, device)
-scores = bank.score(data.read_images(net, images))                             # images: uint8 [n, 32, 32, 3]
-scores["Unstable Bridge"]                                                      # S(x), 高いほど分布内らしい
--scores["-p"]                                                                  # 壊れ具合 p(x), 0: 壊れていない, 1: 壊した学習画像と同じ
+
+# images: uint8 [n, 32, 32, 3]
+scores = bank.score(data.read_images(net, images))
+scores["Unstable Bridge"]                              # S(x)。大きいほど分布内らしい
+-scores["-p"]                                          # 壊れ具合p(x)。0は学習画像、1は壊した学習画像
 ```
 
-準備、主な比較、すべての実験の走らせ方は [`code/README.md`](code/README.md) にあります。論文の表は、`python code/results/tables.py` で表示できます。学習済みの重みとデータセットの画像は含みません。
+準備の手順と、すべての実験の走らせ方は、[`code/README.md`](code/README.md)にあります。論文の表は、`python code/results/tables.py`で表示できます。学習済みの重みと、データセットは含みません。
 
-## 構成
+## ファイルの構成
 
-```
-paper/UnstableBridge_JA.pdf   論文(本文8ページ、参考文献、付録)
-paper/ja/                     LaTeX ソース(MIRU のクラス)
-code/                         Unstable Bridge、CFS、すべての実験、画像の一覧、結果の数値
-assets/                       このページの図
-```
+- [`paper`](paper)：論文の[PDF](paper/UnstableBridge_JA.pdf)（本文8ページ、参考文献、付録）と、[LaTeXソース](paper/ja)
+- [`code`](code)：Unstable Bridge、CFS、すべての実験、画像の一覧、[結果の数値](code/results)
+- [`assets`](assets)：このページの図
 
-名前は、SASUKE の第2ステージの障害物「アンステーブルブリッジ」からとりました。
+名前は、SASUKEの第2ステージの障害物「アンステーブルブリッジ」からとりました。
