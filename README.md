@@ -109,17 +109,18 @@ $`b(x)`$は、壊れ始めを最も鋭くとらえる検定でもあります（
 
 式も定数も変えずに、ほかの生成モデルにも当てはめました（平均AUROC、%）。
 
-| モデル | 分布内 | 分布外 | CFS | CFS‑kNN | Unstable Bridge |
-|:--|:--|:--|--:|--:|--:|
-| ADM（256） | ImageNet | 4集合 | 75.3 | 63.6 | **86.6** |
-| ADM（256） | LSUNの寝室 | ほかの部屋 | 60.4 | 56.0 | **84.4** |
-| EDM2‑XS（512） | ImageNet | 近い | 65.4 | 64.1 | **74.9** |
-|  |  | 遠い | 73.4 | 68.0 | **93.0** |
-| DiT‑XL/2（256） | ImageNet | 近い | 63.1 | 60.4 | **74.5** |
-|  |  | 遠い | 69.8 | 61.6 | **85.8** |
-| U‑ViT‑S/2 | CIFAR‑10 | 9集合 | 64.7 | 76.7 | **86.4** |
-| フローマッチング | 4つの平均 | 自然画像 | 87.1 | 93.3 | **94.4** |
-| VAE | 4つの平均 | 自然画像 | 81.5 | – | **88.9** |
+<table>
+<tr><th align="left" nowrap>モデル</th><th align="left" nowrap>分布内</th><th align="left" nowrap>分布外</th><th align="right" nowrap>CFS</th><th align="right" nowrap>CFS‑kNN</th><th align="right" nowrap>Unstable Bridge</th></tr>
+<tr><td nowrap>ADM（256）</td><td nowrap>ImageNet</td><td nowrap>4集合</td><td align="right">75.3</td><td align="right">63.6</td><td align="right"><b>86.6</b></td></tr>
+<tr><td nowrap>ADM（256）</td><td nowrap>LSUNの寝室</td><td nowrap>ほかの部屋</td><td align="right">60.4</td><td align="right">56.0</td><td align="right"><b>84.4</b></td></tr>
+<tr><td nowrap rowspan="2">EDM2‑XS（512）</td><td nowrap rowspan="2">ImageNet</td><td nowrap>近い</td><td align="right">65.4</td><td align="right">64.1</td><td align="right"><b>74.9</b></td></tr>
+<tr><td nowrap>遠い</td><td align="right">73.4</td><td align="right">68.0</td><td align="right"><b>93.0</b></td></tr>
+<tr><td nowrap rowspan="2">DiT‑XL/2（256）</td><td nowrap rowspan="2">ImageNet</td><td nowrap>近い</td><td align="right">63.1</td><td align="right">60.4</td><td align="right"><b>74.5</b></td></tr>
+<tr><td nowrap>遠い</td><td align="right">69.8</td><td align="right">61.6</td><td align="right"><b>85.8</b></td></tr>
+<tr><td nowrap>U‑ViT‑S/2</td><td nowrap>CIFAR‑10</td><td nowrap>9集合</td><td align="right">64.7</td><td align="right">76.7</td><td align="right"><b>86.4</b></td></tr>
+<tr><td nowrap>フローマッチング</td><td nowrap>4つの平均</td><td nowrap>自然画像</td><td align="right">87.1</td><td align="right">93.3</td><td align="right"><b>94.4</b></td></tr>
+<tr><td nowrap>VAE</td><td nowrap>4つの平均</td><td nowrap>自然画像</td><td align="right">81.5</td><td align="right">–</td><td align="right"><b>88.9</b></td></tr>
+</table>
 
 近い：SSB-hardとNINCO。遠い：iNaturalist、Textures、OpenImage-O。4集合：NINCOと遠い3つ。VAEのCFSの列は、尤度の下界を使った値です。
 
