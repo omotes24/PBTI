@@ -1,6 +1,6 @@
 # Unstable Bridge: code and results
 
-Code of the paper "Unstable Bridge: Out-of-Distribution Images Are Partly Broken Training Images": the detector, CFS as the closest prior detector, every experiment of the paper, the image lists, and the results behind the tables and figures.
+Code of the paper "OOD Images Are Partly Broken Training Images": the detector, CFS as the closest prior detector, every experiment of the paper, the image lists, and the results behind the tables and figures.
 
 ```
 unstable_bridge/    the detector

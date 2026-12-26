@@ -1,6 +1,6 @@
 <h1 align="center">Unstable Bridge</h1>
 
-<h3 align="center">Out-of-Distribution Images<br>Are Partly Broken Training Images</h3>
+<h3 align="center">OOD Images Are Partly Broken Training Images</h3>
 
 <p align="center">
   <a href="paper/UnstableBridge_JA.pdf"><b>論文(PDF)</b></a>&emsp;·&emsp;<a href="paper/ja"><b>LaTeX ソース</b></a>&emsp;·&emsp;<a href="code"><b>コード</b></a>
